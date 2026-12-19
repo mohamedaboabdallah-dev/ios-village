@@ -1,0 +1,5 @@
+# Raw source media (originals; processed copies live in web/public/media)
+/ios-image/
+
+# Python
+__pycache__/

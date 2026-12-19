@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+  IOS Village design tokens
+  Mati navy + iris blue come straight from the IOS evil-eye logo.
+  Lime-wash is the cool white of Cycladic walls (not cream).
+*/
+@theme {
+  --color-navy: #1e2a78;
+  --color-ink: #101645;
+  --color-iris: #27a9e1;
+  --color-dome: #2756a8;
+  --color-limewash: #f3f6f7;
+  --color-seaglass: #d3e7ee;
+  --color-stone: #5b6386;
+  --color-bougainvillea: #b8336a;
+
+  --font-display: var(--font-marcellus), "Times New Roman", serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+
+  --radius-arch: 9999px 9999px 0 0;
+}
+
+html {
+  background: var(--color-limewash);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-iris);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Cycladic doorway: a semicircular top on any box */
+.arch {
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+}
+
+/* Type scale (modular, ~1.333) */
+.t-hero {
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+}
+.t-h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+}
+.t-h2 {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+}
+.t-h3 {
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+}
+.t-lede {
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.6rem;
+  font-weight: 500;
+  font-size: 1rem;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  background: var(--color-navy);
+  color: white;
+}
+.btn-primary:hover {
+  background: var(--color-dome);
+}
+.btn-light {
+  background: white;
+  color: var(--color-navy);
+}
+.btn-light:hover {
+  background: var(--color-seaglass);
+}
+.btn-ghost {
+  border: 1px solid currentColor;
+}
+.btn-ghost:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--color-navy) 22%, transparent);
+  background: white;
+  padding: 0.8rem 1rem;
+  color: var(--color-ink);
+  font: inherit;
+}
+.field:focus {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 0;
+  border-color: transparent;
+}
+.field-label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-stone);
+  margin-bottom: 0.35rem;
+}
+
+/* Sea swell in the intro scene */
+@keyframes swell {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-200px);
+  }
+}
+.swell {
+  animation: swell 9s linear infinite;
+}
+.swell-slow {
+  animation: swell 15s linear infinite reverse;
+}
+
+@keyframes blink-open {
+  0% {
+    transform: scaleY(0.05);
+  }
+  60% {
+    transform: scaleY(1.04);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+.blink-open {
+  animation: blink-open 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
+}
+
+/* Stories: bubbles pop in after the eye opens; slow push-in on story photos */
+@keyframes story-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.story-pop {
+  animation: story-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.story-kenburns {
+  animation: kenburns 6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-pop,
+  .story-kenburns,
+  .swell,
+  .swell-slow,
+  .blink-open {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
