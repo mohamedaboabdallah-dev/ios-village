@@ -31,13 +31,11 @@ Raw photos and videos live in `../ios-image/` (git-ignored). Two scripts turn th
 # 1. Resize photos and re-encode reels into public/media, and regenerate src/content/media.generated.ts
 python -I scripts/build-media.py <path-to-ffmpeg>
 
-# 2. Render the storytelling intro film (landscape and portrait) and src/content/intro-chapters.json
-python -I scripts/render-intro.py <path-to-ffmpeg> both          # add --preview for a quick low-res pass
+# 2. Sharpened, full-size copies of the intro photos, from the originals, into public/media/intro
+python -I scripts/build-intro.py
 ```
 
 - To add or recaption a file, edit `scripts/media-manifest.py` (id, source path, category, slug, alt text), then rerun step 1.
-- The film is cut shot by shot in `render-intro.py`. Each chapter there has the caption the site shows while you scroll through it.
-- The film is encoded with a short keyframe interval so scroll-scrubbing stays smooth. Keep `-g 10 -bf 0` if you re-encode it by hand.
 - The pages use the media like this:
   - Stories (`src/content/stories.ts`) pick photos and reels by id.
   - `/gallery` shows everything, by category.
@@ -70,41 +68,46 @@ The UI only talks to `/api/availability` and `/api/reservations`. Behind them si
 
 Set `NOTIFY_WEBHOOK_URL` to forward every reservation request and contact message (Zapier/Make/n8n/Slack/email).
 
-## Switching the intro to an AI video
+## The scroll intro
 
-1. Generate the clip (prompts below), then encode it so every frame is a keyframe; scrubbing needs that:
-   ```bash
-   ffmpeg -i raw.mp4 -an -vf "scale=1920:-2" -c:v libx264 -preset slow -crf 22 -g 1 -pix_fmt yuv420p -movflags +faststart public/videos/intro-1080.mp4
-   ffmpeg -i raw-portrait.mp4 -an -vf "scale=720:-2" -c:v libx264 -crf 24 -g 1 -pix_fmt yuv420p -movflags +faststart public/videos/intro-720-portrait.mp4
-   ffmpeg -i public/videos/intro-1080.mp4 -frames:v 1 public/videos/intro-poster.jpg
-   ```
-2. In `src/content/intro.ts` set `mode: "video"`.
+The IOS eye opens onto a photo story: stills only, no video, laid out and moved by scroll in
+`src/components/intro/IntroStory.tsx`:
 
-Keep clips around 6–10 s, one continuous camera move, no cuts. Scroll maps the whole clip onto the intro.
+1. Through the arched front door.
+2. The lanes open inside an arch.
+3. Three handmade arches rise.
+4. Blue shutters swing open on a room.
+5. Dinner opens like a plate.
+6. The boutiques slide past.
+7. Dusk turns to night, ending on "Check availability".
 
-## Asset plan
+Which photo and caption each beat uses is set in `src/content/intro.ts`. To swap a photo, add it to `SHOTS` in `scripts/build-intro.py`, rerun it, and point the beat at the new file.
+Full-screen beats want photos of at least 1600px. Smaller ones look better in the arch frames.
+`mode: "scene"` switches back to the illustrated village.
 
-Current real photos: 4 room photos (around 700px) from the old site, and 2 Nikita's photos (640px) from
-Instagram @iosvillage. The site has **no exterior, pool, lane or beach photography**. That gap matters most.
+## Photos
 
-### Edit with Nano Banana (Gemini image editing), using the real photos as input
+The site uses the hotel's own 84 photos and 18 reels (see "Media pipeline"). For the intro, the six
+full-screen shots were extended with Gemini (Nano Banana) to 16:9 for computers and 9:16 for phones, so
+nothing is cropped. The prompts are in `ios-image/to-gemini/PROMPTS.md`, which is kept locally and not in git.
 
-| Source | Prompt |
-| --- | --- |
-| `public/images/rooms/*.jpg` | "Upscale and professionally retouch this hotel room photo: correct white balance to clean daylight, lift shadows, straighten verticals, remove clutter and cables, keep every piece of furniture and the room layout exactly as is. Photorealistic, editorial hotel photography." |
-| `public/images/village/nikitas-*.jpg` | "Upscale to 2400px and clean up this bar photo: reduce noise, warm evening light, keep the IOS lettering and all real details unchanged. Remove the small logo watermark in the corner." |
-| Any phone photo of the lanes | "Turn this into a golden-hour editorial shot: soft warm sunlight on whitewashed walls, deep blue sky, crisp shadows; keep architecture identical." |
+Gaps worth shooting or editing next:
+- A clean pool photo with no text on it. The pool has no full-screen scene in the intro for that reason.
+- Exteriors and lanes at 2000px or larger. Most of the supplied photos are 960–1080px Instagram exports.
 
-Keep edits faithful to the real property. Guests will compare the photos with the place they arrive at.
+Keep AI edits faithful to the real property: guests compare the photos with the place they arrive at.
 
-### AI video for the intro (Veo / Kling / Runway, image-to-video from a real exterior photo when available)
+## Deploying on Vercel
 
-> Slow cinematic drone push-in at sunrise over a small whitewashed Greek-style village on Egypt's Mediterranean
-> coast: white cube houses with blue doors and shutters, blue domes, bougainvillea, narrow lanes, turquoise sea
-> and pale sand beyond. Camera glides forward and slightly down between two houses toward the sea, soft golden
-> light, gentle haze, no people, no text, 16:9, smooth single continuous shot, 8 seconds.
-
-Portrait variant: same prompt, "9:16, camera rising vertically from a blue door up to reveal the sea."
+- **Root Directory: `web`** (Project → Settings → Build and Deployment). The repo root also holds the
+  git-ignored raw media, so Vercel must build from `web/`. Framework preset: Next.js; the defaults are fine.
+- Environment variables (Project → Settings → Environment Variables):
+  - `NOTIFY_WEBHOOK_URL`: **set this before taking real bookings.** Vercel has no lasting disk, so reservation
+    requests and contact messages are only kept by forwarding them here. Without it they only appear in the
+    function logs.
+  - `NEXT_PUBLIC_SITE_URL=https://iosvillage.com`, once the domain points at Vercel. Until then, link
+    previews use the Vercel production URL automatically.
+  - `BOOKING_PROVIDER` / `BOOKING_API_URL` / `BOOKING_API_KEY`, when the real reservation system is connected.
 
 ## Content to confirm before launch
 

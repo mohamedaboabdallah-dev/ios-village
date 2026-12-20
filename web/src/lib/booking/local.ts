@@ -1,4 +1,5 @@
 import { promises as fs } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { rooms, site } from "@/content/site";
@@ -18,7 +19,11 @@ import {
  * Reservations are created as "pending" — staff confirm them by phone/email.
  * Not suitable for serverless production (ephemeral disk): swap for a DB or the real PMS.
  */
-const file = path.join(process.cwd(), "data", "reservations.json");
+// Serverless hosts (Vercel) only allow writing to the temp dir, and it doesn't last between requests:
+// there the record of a request is the notification (NOTIFY_WEBHOOK_URL), not this file.
+const file = process.env.VERCEL
+  ? path.join(os.tmpdir(), "ios-reservations.json")
+  : path.join(process.cwd(), "data", "reservations.json");
 
 async function readAll(): Promise<Reservation[]> {
   try {
@@ -29,8 +34,13 @@ async function readAll(): Promise<Reservation[]> {
 }
 
 async function writeAll(list: Reservation[]) {
-  await fs.mkdir(path.dirname(file), { recursive: true });
-  await fs.writeFile(file, JSON.stringify(list, null, 2));
+  try {
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    await fs.writeFile(file, JSON.stringify(list, null, 2));
+  } catch (e) {
+    // a read-only disk must not cost the guest their request; it is still forwarded by notify()
+    console.error("[booking:local] could not save reservations", e);
+  }
 }
 
 function overlaps(a: { checkIn: string; checkOut: string }, b: { checkIn: string; checkOut: string }) {

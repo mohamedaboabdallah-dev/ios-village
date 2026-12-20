@@ -15,7 +15,8 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useLenis } from "lenis/react";
-import { IntroFilm, type Film } from "./IntroFilm";
+import { IntroStory, EYE_END } from "./IntroStory";
+import type { IntroStoryContent } from "@/content/intro";
 import { FarLayer, FrontLeft, FrontRight, MidLayer, Sailboat, SeaLayer, VB } from "./Village";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -33,8 +34,8 @@ function useCaption(p: MotionValue<number>, a: number, b: number, c?: number, d?
   return { opacity, y, filter };
 }
 
-/** Scroll intro: the IOS eye opens onto either the storytelling film or the illustrated village. */
-export function ScrollIntro({ film }: { film?: Film }) {
+/** Scroll intro: the IOS eye opens onto either the photo story or the illustrated village. */
+export function ScrollIntro({ story }: { story?: IntroStoryContent }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const lenis = useLenis();
@@ -42,7 +43,7 @@ export function ScrollIntro({ film }: { film?: Film }) {
   // gets anchored to its own screen edge instead
   const portrait = useMediaQuery("(max-aspect-ratio: 1/1)");
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const still = useMotionValue(0.9);
+  const still = useMotionValue(story ? 0.99 : 0.9);
   const p = reduced ? still : scrollYProgress;
 
   // pointer parallax, -1..1, softened
@@ -61,23 +62,25 @@ export function ScrollIntro({ film }: { film?: Film }) {
   }, [reduced, mxRaw, myRaw]);
 
   /* ---- the eye opens into the scene ---- */
-  const open = useTransform(p, (v) => easeInCubic(range(v, 0.03, 0.3)));
+  // the photo story opens the eye quickly (k < 1); the illustrated village takes its time
+  const k = story ? EYE_END / 0.3 : 1;
+  const open = useTransform(p, (v) => easeInCubic(range(v, 0.03 * k, 0.3 * k)));
   const R = useTransform(open, (t) => 13.5 + t * 150); // hole radius, vmin
   const ring = useTransform(open, (t) => 5.5 * (1 - t));
   const overlay = useMotionTemplate`radial-gradient(circle at 50% 50%, transparent ${R}vmin, #ffffff calc(${R}vmin + 1px), #ffffff calc(${R}vmin + ${ring}vmin), #1e2a78 calc(${R}vmin + ${ring}vmin + 1px))`;
-  const overlayOpacity = useTransform(p, [0.26, 0.32], [1, 0]);
+  const overlayOpacity = useTransform(p, [0.26 * k, 0.32 * k], [1, 0]);
   const irisSize = useMotionTemplate`calc(${R}vmin * 2)`;
-  const irisOpacity = useTransform(p, [0.02, 0.11], [1, 0]);
-  const pupilScale = useTransform(p, [0, 0.07], [1, 0.2]);
+  const irisOpacity = useTransform(p, [0.02 * k, 0.11 * k], [1, 0]);
+  const pupilScale = useTransform(p, [0, 0.07 * k], [1, 0.2]);
   const pupilX = useTransform(mx, (v) => `${v * 22}%`);
   const pupilY = useTransform(my, (v) => `${v * 22}%`);
-  const lettersOpacity = useTransform(p, [0.015, 0.08], [1, 0]);
-  const iX = useTransform(p, [0, 0.1], ["0vmin", "-30vmin"]);
-  const sX = useTransform(p, [0, 0.1], ["0vmin", "30vmin"]);
-  const hintOpacity = useTransform(p, [0, 0.04], [1, 0]);
+  const lettersOpacity = useTransform(p, [0.015 * k, 0.08 * k], [1, 0]);
+  const iX = useTransform(p, [0, 0.1 * k], ["0vmin", "-30vmin"]);
+  const sX = useTransform(p, [0, 0.1 * k], ["0vmin", "30vmin"]);
+  const hintOpacity = useTransform(p, [0, 0.04 * k], [1, 0]);
 
   /* ---- the scene ---- */
-  const sceneScale = useTransform(p, (v) => 1.35 - 0.35 * easeInOut(range(v, 0.03, 0.4)));
+  const sceneScale = useTransform(p, (v) => (story ? 1 : 1.35 - 0.35 * easeInOut(range(v, 0.03, 0.4))));
   const skyT = useTransform(p, (v) => easeInOut(range(v, 0.08, 0.75)));
   const skyTop = useTransform(skyT, [0, 1], ["#16205e", "#86c6e8"]);
   const skyMid = useTransform(skyT, [0, 1], ["#4b5aa3", "#c4e3f1"]);
@@ -114,12 +117,12 @@ export function ScrollIntro({ film }: { film?: Film }) {
   };
 
   return (
-    <section ref={ref} aria-label="Welcome to IOS Village" className={reduced ? "relative h-svh" : "relative h-[560vh]"}>
+    <section ref={ref} aria-label="Welcome to IOS Village" className={reduced ? "relative h-svh" : story ? "relative h-[1000vh]" : "relative h-[560vh]"}>
       <div className="sticky top-0 h-svh overflow-hidden bg-navy">
         {/* ================= SCENE ================= */}
         <motion.div className="absolute inset-0 origin-[50%_45%]" style={{ scale: sceneScale }}>
-          {film ? (
-            <IntroFilm p={p} film={film} portrait={portrait} />
+          {story ? (
+            <IntroStory p={p} story={story} portrait={portrait} />
           ) : (
           <>
           <svg viewBox={`0 0 ${VB.w} ${VB.h}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" aria-hidden>

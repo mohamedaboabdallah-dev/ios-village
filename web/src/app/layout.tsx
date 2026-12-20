@@ -10,10 +10,14 @@ const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--fo
 const jost = Jost({ subsets: ["latin"], variable: "--font-jost" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://iosvillage.com"),
+  // NEXT_PUBLIC_SITE_URL once the domain points here; until then, the Vercel production URL
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+  ),
   title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
-  openGraph: { title: site.name, description: site.description, type: "website", images: ["/images/rooms/athena.jpg"] },
+  openGraph: { title: site.name, description: site.description, type: "website", images: [{ url: "/media/intro/arched-entrance-wide.jpg", width: 2048, height: 1152, alt: "The arched entrance of IOS Village & Hotel" }] },
 };
 
 export const viewport: Viewport = { themeColor: "#1e2a78" };

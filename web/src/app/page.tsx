@@ -15,7 +15,7 @@ export default function Home() {
 
   return (
     <>
-      <ScrollIntro film={intro.mode === "film" ? intro.film : undefined} />
+      <ScrollIntro story={intro.mode === "story" ? intro.story : undefined} />
 
       {/* ---------- availability ---------- */}
       <section id="book" className="relative z-10 -mt-px bg-limewash px-4 pt-16 sm:px-6">
