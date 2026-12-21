@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { formatPrice, roomAmenities, rooms } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
+import { usePageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = { title: "Rooms & suites", description: "Two suites and two classic rooms inside IOS Village, North Coast, Egypt." };
 
 export default function RoomsPage() {
+  usePageMeta("Rooms & suites", "Two suites and two classic rooms inside IOS Village, North Coast, Egypt.");
   return (
     <>
       <PageHero title="Rooms and suites" lede="Every room sleeps two adults and comes with the same essentials. What changes is the space, the view and the balcony." />

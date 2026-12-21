@@ -1,5 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { formatPrice, type Room } from "@/content/site";
 
 /** A room shown through a Cycladic doorway. */

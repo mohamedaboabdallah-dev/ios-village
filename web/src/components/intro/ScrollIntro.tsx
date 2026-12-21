@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@/lib/hooks";
 import { StoryRail } from "../stories/StoryRail";

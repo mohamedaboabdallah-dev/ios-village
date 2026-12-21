@@ -1,18 +1,13 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
+import { useSearchParams } from "react-router";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { MapEmbed, directionsHref } from "@/components/MapEmbed";
+import { usePageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = { title: "Contact", description: "Call, email or message IOS Village & Hotel." };
-
-async function FormWithSubject({ searchParams }: { searchParams: PageProps<"/contact">["searchParams"] }) {
-  const subject = (await searchParams).subject;
-  return <ContactForm defaultSubject={typeof subject === "string" ? subject : ""} />;
-}
-
-export default function ContactPage({ searchParams }: PageProps<"/contact">) {
+export default function ContactPage() {
+  usePageMeta("Contact", "Call, email or message IOS Village & Hotel.");
+  const [sp] = useSearchParams();
   return (
     <>
       <PageHero title="Get in touch" lede="Questions about rooms, events or shop space — we usually reply within a day. For same-day bookings, call." />
@@ -50,9 +45,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
         <div className="rounded-[28px] bg-white p-6 shadow-[0_30px_80px_-40px_rgba(16,22,69,0.45)] sm:p-10">
           <h2 className="t-h3 text-navy">Send a message</h2>
           <div className="mt-6">
-            <Suspense fallback={<ContactForm />}>
-              <FormWithSubject searchParams={searchParams} />
-            </Suspense>
+            <ContactForm key={sp.get("subject") ?? ""} defaultSubject={sp.get("subject") ?? ""} />
           </div>
         </div>
       </div>

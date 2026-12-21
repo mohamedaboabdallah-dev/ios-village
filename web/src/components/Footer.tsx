@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { nav, site } from "@/content/site";
 import { EyeMark } from "./EyeMark";
 
@@ -73,7 +73,6 @@ export function Footer() {
   );
 }
 
-async function Year() {
-  "use cache";
+function Year() {
   return <>{new Date().getFullYear()}</>;
 }

@@ -1,27 +1,36 @@
 # IOS Village & Hotel — website
 
-Next.js 16 (App Router, Cache Components) · Tailwind 4 · Motion · Lenis smooth scroll · Zod.
+React 19 + Vite · React Router · Tailwind CSS 4 · Motion · Lenis smooth scroll · Zod.
+The booking and contact API runs as Vercel Functions (`api/`).
 Rebuild of https://iosvillage.com/hotel-v2/.
 
 ```bash
 npm install
 cp .env.example .env.local
-npm run dev        # http://localhost:3000
-npm run build && npm start
+npm run dev        # http://localhost:5173 (the API in api/ runs inside the dev server too)
+npm run build      # type-check + production build into dist/
+npm run lint
 ```
 
 ## Where things live
 
 | What | File |
 | --- | --- |
+| Pages and routes | `src/App.tsx` (router), `src/pages/*` |
 | All copy, rooms, prices, venues, contact details | `src/content/site.ts` |
-| Intro mode (illustrated scene vs. scroll video) | `src/content/intro.ts` |
-| Scroll intro (eye → Cycladic village) | `src/components/intro/ScrollIntro.tsx`, `Village.tsx` |
-| Scroll-scrubbed video intro | `src/components/intro/ScrollVideo.tsx` |
+| Intro shots and captions | `src/content/intro.ts` |
+| Scroll intro (eye, then the photo story) | `src/components/intro/ScrollIntro.tsx`, `IntroStory.tsx` |
+| Stories (Instagram-style highlights) | `src/content/stories.ts`, `src/components/stories/*` |
+| Gallery | `src/components/Gallery.tsx` → `/gallery` |
 | Booking flow UI | `src/components/BookingFlow.tsx` → `/booking` |
-| Booking backend (pluggable) | `src/lib/booking/*`, `src/app/api/{availability,reservations}` |
-| Contact form backend | `src/app/api/contact`, `src/lib/notify.ts` |
-| Design tokens (colours, type, arch shape) | `src/app/globals.css` |
+| Booking backend (pluggable) | `src/lib/booking/*`, `api/availability.ts`, `api/reservations.ts` |
+| Contact form backend | `api/contact.ts`, `src/lib/notify.ts` |
+| Design tokens (colours, type, arch shape) | `src/globals.css` (Tailwind `@theme`) |
+| Page titles, link-preview tags | `src/lib/meta.ts`, `index.html` |
+
+`api/*.ts` export web-standard handlers (`export async function POST(req: Request): Promise<Response>`).
+Vercel deploys each file as a function, and `vite.config.mts` runs the same files during `npm run dev`.
+Code under `api/` and `src/lib/booking` must use relative imports, not `@/`, so the functions can be bundled on their own.
 
 ## Media pipeline
 
@@ -100,12 +109,13 @@ Keep AI edits faithful to the real property: guests compare the photos with the 
 ## Deploying on Vercel
 
 - **Root Directory: `web`** (Project → Settings → Build and Deployment). The repo root also holds the
-  git-ignored raw media, so Vercel must build from `web/`. Framework preset: Next.js; the defaults are fine.
+  git-ignored raw media, so Vercel must build from `web/`. Framework preset: Vite (set in `vercel.json`); the defaults are fine.
+  `vercel.json` also sends every non-API path to `index.html`, so deep links like `/rooms/zeus-suite` work.
 - Environment variables (Project → Settings → Environment Variables):
   - `NOTIFY_WEBHOOK_URL`: **set this before taking real bookings.** Vercel has no lasting disk, so reservation
     requests and contact messages are only kept by forwarding them here. Without it they only appear in the
     function logs.
-  - `NEXT_PUBLIC_SITE_URL=https://iosvillage.com`, once the domain points at Vercel. Until then, link
+  - `VITE_SITE_URL=https://iosvillage.com`, once the domain points at Vercel. Until then, link
     previews use the Vercel production URL automatically.
   - `BOOKING_PROVIDER` / `BOOKING_API_URL` / `BOOKING_API_KEY`, when the real reservation system is connected.
 

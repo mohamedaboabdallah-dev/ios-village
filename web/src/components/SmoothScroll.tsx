@@ -1,5 +1,3 @@
-"use client";
-
 import { ReactLenis } from "lenis/react";
 import { useMediaQuery } from "@/lib/hooks";
 

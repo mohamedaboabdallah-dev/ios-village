@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
 import { galleryCategories, photos, reels } from "@/content/media";
 import { PageHero } from "@/components/PageHero";
 import { Gallery } from "@/components/Gallery";
-
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Photos and videos of IOS Village & Hotel: the lanes, rooms, pool, food, shops and nights.",
-};
+import { usePageMeta } from "@/lib/meta";
 
 export default function GalleryPage() {
+  usePageMeta("Gallery", "Photos and videos of IOS Village & Hotel: the lanes, rooms, pool, food, shops and nights.");
   return (
     <>
       <PageHero title="Gallery" lede={`${photos.length} photos and ${reels.length} short films from around the village. Tap any of them to open it.`} />

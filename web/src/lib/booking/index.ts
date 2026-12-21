@@ -1,4 +1,3 @@
-import "server-only";
 import { LocalProvider } from "./local";
 import { HttpProvider } from "./http";
 import type { BookingProvider } from "./types";

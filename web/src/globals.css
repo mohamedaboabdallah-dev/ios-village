@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+/* self-hosted by @fontsource (imported in main.tsx) */
+:root {
+  --font-marcellus: "Marcellus";
+  --font-jost: "Jost Variable";
+}
+
 /*
   IOS Village design tokens
   Mati navy + iris blue come straight from the IOS evil-eye logo.

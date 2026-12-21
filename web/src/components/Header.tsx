@@ -1,13 +1,11 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/ui/Link";
+import { useLocation } from "react-router";
 import { useState } from "react";
 import { nav, site } from "@/content/site";
 import { EyeMark } from "./EyeMark";
 
 export function Header() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
 
   return (

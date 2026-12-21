@@ -1,4 +1,3 @@
-import "server-only";
 
 /**
  * Forwards reservations and contact messages to the hotel team.

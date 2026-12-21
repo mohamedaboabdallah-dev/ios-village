@@ -1,7 +1,5 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { createContext, useContext } from "react";
 import { motion, useTransform, type MotionValue } from "motion/react";
 import type { IntroStoryContent } from "@/content/intro";

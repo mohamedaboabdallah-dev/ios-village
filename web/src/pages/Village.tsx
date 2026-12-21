@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { venues } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
+import { usePageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = { title: "The village", description: "Bars, a pizza place and independent boutiques inside IOS Village." };
 
 export default function VillagePage() {
+  usePageMeta("The village", "Bars, a pizza place and independent boutiques inside IOS Village.");
   const eat = venues.filter((v) => v.kind === "eat");
   const shop = venues.filter((v) => v.kind === "shop");
   return (

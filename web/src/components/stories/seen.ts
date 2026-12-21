@@ -1,5 +1,3 @@
-"use client";
-
 import { useSyncExternalStore } from "react";
 
 // Which story groups this visitor has already watched (localStorage, per browser).
@@ -25,7 +23,9 @@ export function markSeen(id: string) {
   cache = [...ids].join(",");
   try {
     localStorage.setItem(KEY, cache);
-  } catch {}
+  } catch {
+    // private mode or storage full: the seen state just lasts for this visit
+  }
   listeners.forEach((l) => l());
 }
 

@@ -1,31 +1,19 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
+import { useParams } from "react-router";
 import { formatPrice, getRoom, roomAmenities, rooms } from "@/content/site";
 import { BookingSearch } from "@/components/BookingSearch";
+import { usePageMeta } from "@/lib/meta";
+import NotFound from "./NotFound";
 
-export function generateStaticParams() {
-  return rooms.map((r) => ({ slug: r.slug }));
+export default function RoomPage() {
+  const room = getRoom(useParams().slug ?? "");
+  if (!room) return <NotFound />;
+  return <RoomContent key={room.slug} room={room} />;
 }
 
-export async function generateMetadata({ params }: PageProps<"/rooms/[slug]">): Promise<Metadata> {
-  const room = getRoom((await params).slug);
-  return room ? { title: room.name, description: room.short, openGraph: { images: [room.image] } } : {};
-}
-
-export default function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
-  return (
-    <Suspense fallback={<div className="min-h-svh bg-navy" />}>
-      <RoomContent params={params} />
-    </Suspense>
-  );
-}
-
-async function RoomContent({ params }: { params: PageProps<"/rooms/[slug]">["params"] }) {
-  const room = getRoom((await params).slug);
-  if (!room) notFound();
+function RoomContent({ room }: { room: NonNullable<ReturnType<typeof getRoom>> }) {
+  usePageMeta(room.name, room.short);
   const others = rooms.filter((r) => r.slug !== room.slug);
 
   return (

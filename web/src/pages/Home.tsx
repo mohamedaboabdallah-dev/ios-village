@@ -1,5 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { intro } from "@/content/intro";
 import { dayInTheVillage, instagram, roomAmenities, rooms, site, testimonials, venues, villagePhotos } from "@/content/site";
 import { photo, photos, reels } from "@/content/media";
@@ -8,8 +8,10 @@ import { BookingSearch } from "@/components/BookingSearch";
 import { RoomArch } from "@/components/RoomArch";
 import { EyeMark } from "@/components/EyeMark";
 import { MapEmbed, directionsHref } from "@/components/MapEmbed";
+import { usePageMeta } from "@/lib/meta";
 
 export default function Home() {
+  usePageMeta();
   const eat = venues.filter((v) => v.kind === "eat");
   const shop = venues.filter((v) => v.kind === "shop");
 
@@ -210,8 +212,8 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="min-h-[420px]">
-            <MapEmbed />
+          <div className="relative min-h-[420px]">
+            <MapEmbed className="absolute inset-0" />
           </div>
         </div>
       </section>

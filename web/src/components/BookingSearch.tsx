@@ -1,6 +1,4 @@
-"use client";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router";
 import { useId, useState } from "react";
 import { useMounted } from "@/lib/hooks";
 
@@ -25,7 +23,7 @@ export function BookingSearch({
   layout?: "bar" | "stack";
   initial?: { checkIn?: string; checkOut?: string; adults?: number };
 }) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const id = useId();
   // dates depend on "now", so fill them in after mount (keeps the page prerenderable)
   const mounted = useMounted();
@@ -40,7 +38,7 @@ export function BookingSearch({
     e.preventDefault();
     const q = new URLSearchParams({ checkIn, checkOut, adults: String(adults) });
     if (room) q.set("room", room);
-    router.push(`/booking?${q}`);
+    navigate(`/booking?${q}`);
   };
 
   const grid = layout === "bar" ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_0.7fr_auto] lg:items-end" : "grid gap-4";

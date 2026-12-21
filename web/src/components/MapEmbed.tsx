@@ -6,7 +6,7 @@ export function MapEmbed({ className = "" }: { className?: string }) {
     <iframe
       title="Map showing IOS Village between Diplo 3 and Hacienda Bay"
       src={`https://maps.google.com/maps?q=${q}&z=12&output=embed`}
-      className={`h-full w-full border-0 grayscale-[35%] ${className}`}
+      className={`block h-full w-full border-0 grayscale-[35%] ${className}`}
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
     />
