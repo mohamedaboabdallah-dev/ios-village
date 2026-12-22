@@ -10,13 +10,17 @@ const tall = (name: string) => `/media/intro/${name}-tall.jpg`;
 export const homeV2 = {
   hero: {
     lede: "A hand-built Greek village on Egypt's North Coast. Open a window.",
+    // `photo` is the same shot in the gallery: clicking a window flies into it and lands there
     windows: [
-      { label: "The lanes", href: "/village", src: window_("bougainvillea-lane"), alt: "A whitewashed lane under pink and white bougainvillea" },
-      { label: "Your room", href: "/rooms", src: window_("avenue-suite"), alt: "A suite with a rattan headboard and white bedding" },
-      { label: "The lobby", href: "/gallery", src: window_("arched-entrance"), alt: "The arched glass entrance of the lobby" },
-      { label: "Dinner", href: "/village", src: window_("greek-salad"), alt: "A Greek salad with olive oil being poured" },
-      { label: "After dark", href: "/gallery", src: window_("garden-at-night"), alt: "The garden restaurant at night under string lights" },
-    ],
+      { label: "The lanes", name: "bougainvillea-lane", photo: "i01" },
+      { label: "Your room", name: "avenue-suite", photo: "i84" },
+      { label: "The lobby", name: "arched-entrance", photo: "i52" },
+      { label: "Dinner", name: "greek-salad", photo: "i60" },
+      { label: "After dark", name: "garden-at-night", photo: "i08" },
+    ].map((w) => {
+      const p = photo(w.photo);
+      return { ...w, src: window_(w.name), wide: wide(w.name), tall: tall(w.name), alt: p.alt, href: `/gallery?section=${p.category}&photo=${p.id}` };
+    }),
   },
 
   /** Full-screen photos that flip over, slat by slat, as you scroll. */

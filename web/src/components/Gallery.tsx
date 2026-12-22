@@ -2,6 +2,7 @@ import Image from "@/components/ui/Image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLenis } from "lenis/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { MediaCategory, Photo, Reel } from "@/content/media";
 
 type Item = ({ kind: "photo" } & Photo) | ({ kind: "reel" } & Reel);
@@ -10,13 +11,45 @@ export function Gallery({
   photos,
   reels,
   categories,
+  section,
+  focus,
 }: {
   photos: Photo[];
   reels: Reel[];
   categories: { key: MediaCategory; label: string }[];
+  /** open on this section instead of everything */
+  section?: MediaCategory;
+  /** centre and highlight this photo; `from` is the full-screen image to shrink into it */
+  focus?: { id: string; from?: string };
 }) {
-  const [filter, setFilter] = useState<MediaCategory | "all">("all");
+  const [filter, setFilter] = useState<MediaCategory | "all">(section ?? "all");
   const [open, setOpen] = useState<number | null>(null);
+  const lenis = useLenis();
+  const [glow, setGlow] = useState<string | null>(focus?.id ?? null);
+  const [landing, setLanding] = useState<"full" | DOMRect | "done">(focus?.from ? "full" : "done");
+
+  // bring the focused photo to the middle of the screen, then let the flown-in photo settle onto it
+  useEffect(() => {
+    if (!focus) return;
+    let raf = requestAnimationFrame(() => {
+      raf = requestAnimationFrame(() => {
+        const el = document.querySelector<HTMLElement>(`[data-id="${focus.id}"]`);
+        if (!el) return setLanding("done");
+        const r = el.getBoundingClientRect();
+        const y = window.scrollY + r.top - (window.innerHeight - r.height) / 2;
+        if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo(0, y);
+        if (focus.from) requestAnimationFrame(() => setLanding(el.getBoundingClientRect()));
+      });
+    });
+    const t = window.setTimeout(() => setGlow(null), 4200);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+    };
+    // once, on arrival
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // clean photos first; posts with text overlays after, so the grid reads as photography
   const all = useMemo<Item[]>(() => {
@@ -57,7 +90,7 @@ export function Gallery({
 
       <ul className="columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
         {items.map((m, i) => (
-          <li key={m.id} className="mb-3 break-inside-avoid sm:mb-4">
+          <li key={m.id} data-id={m.id} className={`mb-3 break-inside-avoid rounded-2xl sm:mb-4 ${glow === m.id ? "gallery-glow" : ""}`}>
             <button
               type="button"
               onClick={() => setOpen(i)}
@@ -90,6 +123,27 @@ export function Gallery({
           </li>
         ))}
       </ul>
+
+      <AnimatePresence>
+        {focus?.from && landing !== "done" && (
+          <motion.div
+            key="landing"
+            className="pointer-events-none fixed z-[95] overflow-hidden bg-ink"
+            initial={{ left: 0, top: 0, width: window.innerWidth, height: window.innerHeight, borderRadius: 0 }}
+            animate={
+              landing === "full"
+                ? { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight, borderRadius: 0 }
+                : { left: landing.left, top: landing.top, width: landing.width, height: landing.height, borderRadius: 16 }
+            }
+            exit={{ opacity: 0 }}
+            transition={{ duration: landing === "full" ? 0 : 0.95, ease: [0.76, 0, 0.18, 1], opacity: { duration: 0.35 } }}
+            onAnimationComplete={() => landing !== "full" && setLanding("done")}
+            aria-hidden
+          >
+            <img src={focus.from} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {open !== null && <Lightbox items={items} start={open} onClose={() => setOpen(null)} />}
     </>

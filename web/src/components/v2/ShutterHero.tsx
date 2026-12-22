@@ -1,4 +1,8 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
+import { useNavigate } from "react-router";
+import { motion, useReducedMotion } from "motion/react";
+import { useLenis } from "lenis/react";
 import Link from "@/components/ui/Link";
 import { StoryRail } from "@/components/stories/StoryRail";
 import { useMediaQuery } from "@/lib/hooks";
@@ -27,8 +31,32 @@ const louvres: CSSProperties = {
 // the window is 10:17, so the arch's radius (half its width) is 29.4% of its height
 const archTop = "100% 29.4%";
 
-function ShutterWindow({ win, state, index, intro, onEnter, onLeave }: { win: Win; state: State; index: number; intro: boolean; onEnter: () => void; onLeave: () => void }) {
+type Flight = { win: Win; rect: DOMRect };
+
+function ShutterWindow({
+  win,
+  state,
+  index,
+  intro,
+  onEnter,
+  onLeave,
+  onGo,
+}: {
+  win: Win;
+  state: State;
+  index: number;
+  intro: boolean;
+  onEnter: () => void;
+  onLeave: () => void;
+  onGo: (rect: DOMRect) => void;
+}) {
+  const frame = useRef<HTMLDivElement>(null);
   const angle = ANGLE[state];
+  const click = (e: MouseEvent) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !frame.current) return;
+    e.preventDefault();
+    onGo(frame.current.getBoundingClientRect());
+  };
   const panel = (side: "left" | "right"): CSSProperties => ({
     ...louvres,
     transformOrigin: side,
@@ -47,12 +75,13 @@ function ShutterWindow({ win, state, index, intro, onEnter, onLeave }: { win: Wi
       onPointerLeave={(e) => e.pointerType === "mouse" && onLeave()}
       onFocus={onEnter}
       onBlur={onLeave}
+      onClick={click}
       className={`group relative block outline-none ${open ? "z-10" : ""} ${index > 2 ? "hidden sm:block" : ""}`}
       aria-label={`${win.label}: ${win.alt}`}
     >
       <div className="relative aspect-[10/17] [perspective:900px]">
         {/* the recess and the photo behind the shutters */}
-        <div className="arch absolute inset-0 overflow-hidden bg-ink shadow-[inset_0_10px_24px_rgba(16,22,69,0.6)] ring-[5px] ring-white group-focus-visible:ring-iris">
+        <div ref={frame} className="arch absolute inset-0 overflow-hidden bg-ink shadow-[inset_0_10px_24px_rgba(16,22,69,0.6)] ring-[5px] ring-white group-focus-visible:ring-iris">
           <img
             src={win.src}
             alt=""
@@ -79,6 +108,42 @@ function ShutterWindow({ win, state, index, intro, onEnter, onLeave }: { win: Wi
   );
 }
 
+/**
+ * Through the window: the photo grows from its arch to fill the screen while the wall around it
+ * rushes past, then the gallery opens on that same photo.
+ */
+function FlyIn({ flight, onDone }: { flight: Flight; onDone: () => void }) {
+  const { win, rect } = flight;
+  const portrait = window.matchMedia("(orientation: portrait)").matches;
+  const full = portrait ? win.tall : win.wide;
+  const [sharp, setSharp] = useState(false);
+  const r = rect.width / 2;
+  return createPortal(
+    <div className="fixed inset-0 z-[95]" aria-hidden>
+      <motion.div className="absolute inset-0 bg-ink" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.9, ease: "easeIn" }} />
+      <motion.div
+        className="absolute overflow-hidden bg-ink"
+        initial={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height, borderTopLeftRadius: r, borderTopRightRadius: r }}
+        animate={{ left: 0, top: 0, width: window.innerWidth, height: window.innerHeight, borderTopLeftRadius: 0, borderTopRightRadius: 0 }}
+        transition={{ duration: 1.05, ease: [0.76, 0, 0.18, 1] }}
+        onAnimationComplete={onDone}
+      >
+        <img src={win.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <motion.img
+          src={full}
+          alt=""
+          onLoad={() => setSharp(true)}
+          className="absolute inset-0 h-full w-full object-cover"
+          initial={{ opacity: 0, scale: 1.15 }}
+          animate={{ opacity: sharp ? 1 : 0, scale: 1 }}
+          transition={{ opacity: { duration: 0.4 }, scale: { duration: 1.4, ease: [0.2, 0.8, 0.2, 1] } }}
+        />
+      </motion.div>
+    </div>,
+    document.body,
+  );
+}
+
 /** Home v2's opening: the living-eye wordmark above a wall of shuttered windows. */
 export function ShutterHero() {
   const { windows, lede } = homeV2.hero;
@@ -87,6 +152,22 @@ export function ShutterHero() {
   const [intro, setIntro] = useState(true);
   const [hovered, setHovered] = useState<number | null>(null);
   const [cycle, setCycle] = useState(0);
+  const [flight, setFlight] = useState<Flight | null>(null);
+  const reduced = useReducedMotion();
+  const navigate = useNavigate();
+  const lenis = useLenis();
+
+  const go = (win: Win, rect: DOMRect) => {
+    if (reduced) return navigate(win.href);
+    lenis?.stop();
+    setFlight({ win, rect });
+  };
+  const land = () => {
+    if (!flight) return;
+    lenis?.start();
+    const portrait = window.matchMedia("(orientation: portrait)").matches;
+    navigate(flight.win.href, { state: { flyFrom: portrait ? flight.win.tall : flight.win.wide } });
+  };
 
   useEffect(() => {
     const a = window.setTimeout(() => setReady(true), 60);
@@ -138,11 +219,13 @@ export function ShutterHero() {
             state={stateOf(i)}
             onEnter={() => setHovered(i)}
             onLeave={() => setHovered((h) => (h === i ? null : h))}
+            onGo={(rect) => go(w, rect)}
           />
         ))}
       </div>
 
       <StoryRail className="mx-auto mt-12 flex max-w-full justify-center" />
+      {flight && <FlyIn flight={flight} onDone={land} />}
     </section>
   );
 }
