@@ -1,4 +1,3 @@
-import { EyeDive } from "@/components/v2/EyeDive";
 import { DayStage } from "@/components/v2/DayStage";
 import { AfterDay } from "@/components/v2/AfterDay";
 import { FlyProvider } from "@/components/v2/fly";
@@ -16,7 +15,6 @@ export default function HomeV2() {
 
   return (
     <FlyProvider>
-      <EyeDive />
       <DayStage />
       <AfterDay />
       <KindWords />

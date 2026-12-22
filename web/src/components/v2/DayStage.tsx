@@ -5,6 +5,7 @@ import { homeV2, type Scene } from "@/content/homeV2";
 import { FlyPhoto } from "./fly";
 import { SceneEffect } from "./SceneEffects";
 import { StageClock } from "./StageClock";
+import { EyeDive } from "./EyeDive";
 import { Swing } from "./Swing";
 
 const { scenes } = homeV2;
@@ -17,6 +18,10 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 const sweepOf = (local: number) => smooth(clamp01((local - HOLD) / (1 - HOLD)));
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
+/** scrolling, in screen heights: the dive through the eye, then each hour of the day */
+const DIVE = 110;
+const HOUR = 115;
+const DIVE_SHARE = DIVE / (DIVE + N * HOUR);
 
 /**
  * One scene's backdrop: its photo (slowly drifting closer) or its plain backdrop. The incoming
@@ -135,15 +140,20 @@ function ShotFrame({ scene, i, n }: { scene: Scene; i: number; n: number }) {
 }
 
 /**
- * The whole day on one stage. Scrolling moves the clock forward; each hour holds for a moment,
- * then the next hour's photo sweeps in round the clock while the words and photos change over.
+ * The whole day on one stage. It opens with the eye laid over the first scene; diving through
+ * its pupil lands straight in the morning, and the words, photos and clock arrive. From there,
+ * scrolling moves the clock forward: each hour holds for a moment, then the next hour's photo
+ * sweeps in round the clock while the words and photos change over.
  */
 export function DayStage() {
   const ref = useRef<HTMLElement>(null);
   const portrait = useMediaQuery("(orientation: portrait)");
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const dive = useTransform(p, (v) => clamp01(v / DIVE_SHARE));
   // the last scene gets a hold too, so the page ends on it rather than mid-sweep
-  const pos = useTransform(p, (v) => Math.min(v * (N - 1 + HOLD), N - 1));
+  const pos = useTransform(p, (v) => Math.min(clamp01((v - DIVE_SHARE) / (1 - DIVE_SHARE)) * (N - 1 + HOLD), N - 1));
+  const [arrived, setArrived] = useState(false);
+  useMotionValueEvent(dive, "change", (v) => setArrived(v >= 0.999));
 
   const [idx, setIdx] = useState(0);
   const [shown, setShown] = useState(0);
@@ -163,26 +173,40 @@ export function DayStage() {
   const scene = scenes[shown];
 
   return (
-    <section ref={ref} aria-label="A day at IOS, hour by hour" className="relative" style={{ height: `${N * 115}svh` }}>
+    <section ref={ref} aria-label="A day at IOS, hour by hour" className="relative" style={{ height: `${DIVE + N * HOUR}svh` }}>
       <div className="sticky top-0 h-svh overflow-hidden bg-ink [--cx:64px] [--cy:calc(100%_-_64px)] sm:[--cx:112px] sm:[--cy:calc(100%_-_112px)]">
         <Backdrop key={scenes[idx].id} scene={scenes[idx]} k={idx} pos={pos} portrait={portrait} />
         {idx < N - 1 && <Backdrop key={scenes[idx + 1].id} scene={scenes[idx + 1]} k={idx + 1} pos={pos} portrait={portrait} />}
 
-        <AnimatePresence>{scene.effect && <SceneEffect key={scene.id} scene={scene} k={shown} pos={pos} />}</AnimatePresence>
+        <AnimatePresence>{arrived && scene.effect && <SceneEffect key={scene.id} scene={scene} k={shown} pos={pos} />}</AnimatePresence>
 
         {/* keep the words readable on any photo */}
-        {!scene.light && (
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(16,22,69,0.8)_0%,rgba(16,22,69,0.35)_38%,rgba(16,22,69,0)_62%)]" aria-hidden />
-        )}
-
-        <AnimatePresence mode="wait">
-          <SceneText key={scene.id} scene={scene} />
-        </AnimatePresence>
         <AnimatePresence>
-          <SceneShots key={scene.id} scene={scene} />
+          {arrived && !scene.light && (
+            <motion.div
+              key="scrim"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(16,22,69,0.8)_0%,rgba(16,22,69,0.35)_38%,rgba(16,22,69,0)_62%)]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
+              aria-hidden
+            />
+          )}
         </AnimatePresence>
 
-        <StageClock minutes={minutes} day={day} light={!!scene.light} />
+        <AnimatePresence mode="wait">{arrived && <SceneText key={scene.id} scene={scene} />}</AnimatePresence>
+        <AnimatePresence>{arrived && <SceneShots key={scene.id} scene={scene} />}</AnimatePresence>
+
+        <AnimatePresence>
+          {arrived && (
+            <motion.div key="clock" className="pointer-events-none absolute inset-0 z-30" style={{ transformOrigin: "0% 100%" }} initial={{ opacity: 0, scale: 0.6, x: -30 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ type: "spring", stiffness: 140, damping: 18 }}>
+              <StageClock minutes={minutes} day={day} light={!!scene.light} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <EyeDive p={dive} />
       </div>
     </section>
   );
