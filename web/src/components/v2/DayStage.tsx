@@ -56,10 +56,15 @@ function Backdrop({ scene, k, pos, portrait }: { scene: Scene; k: number; pos: M
  * while the scene sweeps in, rest while you read, then carry on upwards and fade as the next
  * hour arrives. `t` is the whole film's position: -1 to 0 is the dive, then 0, 1, 2... the hours.
  */
+/** how far into the morning's hold its words take to rise in, once the dive is over */
+const FIRST = 0.16;
+
 function SceneText({ scene, k, t }: { scene: Scene; k: number; t: MotionValue<number> }) {
   const enter = 1 - HOLD; // the length of the sweep that brings this scene in
   const y = useTransform(t, (v) => {
     const l = v - k;
+    // the morning's words wait for the dive to end (they would sit behind the eye), then rise in
+    if (k === 0) return l < FIRST ? `${(1 - Math.max(l, 0) / FIRST) * 6 - 4 * (Math.max(l, 0) / HOLD)}svh` : `${-(l / HOLD) * 4}svh`;
     if (l < 0) return `${(-l / enter) * 22}svh`;
     if (l <= HOLD) return `${-(l / HOLD) * 4}svh`;
     return `${-4 - ((l - HOLD) / (1 - HOLD)) * 34}svh`;
@@ -67,6 +72,7 @@ function SceneText({ scene, k, t }: { scene: Scene; k: number; t: MotionValue<nu
   const opacity = useTransform(t, (v) => {
     const l = v - k;
     if (k === N - 1 && l > 0) return 1;
+    if (k === 0 && l <= HOLD) return smooth(clamp01(l / FIRST));
     // the old words are gone by 40% of the sweep; the new ones fade in over its second half
     if (l < 0) return clamp01(1 + l / (enter * 0.5));
     return clamp01(1 - (l - HOLD) / ((1 - HOLD) * 0.4));
