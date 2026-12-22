@@ -87,3 +87,15 @@ for name, (pid, size, crop) in SHOTS.items():
     im = enhance(im, size)
     im.save(OUT / f"{name}.jpg", quality=90, subsampling=0, optimize=True, progressive=True)
     print(f"{name:20s} {pid}  {im.size[0]}x{im.size[1]}  {(OUT / f'{name}.jpg').stat().st_size // 1024} KB")
+
+# Home v2: lighter copies of the 9:16 shots for the shuttered windows in its hero
+# (720px wide, about twice the window's size on screen) -> public/media/v2/<name>-window.jpg
+WINDOWS = ROOT / "public" / "media" / "v2"
+WINDOWS.mkdir(parents=True, exist_ok=True)
+for f in sorted(OUT.glob("*-tall.jpg")):
+    im = Image.open(f).convert("RGB")
+    im = im.resize((720, round(720 * im.height / im.width)), Image.Resampling.LANCZOS)
+    im = im.filter(ImageFilter.UnsharpMask(radius=0.8, percent=50, threshold=2))
+    out = WINDOWS / f.name.replace("-tall", "-window")
+    im.save(out, quality=84, subsampling=0, optimize=True, progressive=True)
+    print(f"{out.name:26s} {im.size[0]}x{im.size[1]}  {out.stat().st_size // 1024} KB")

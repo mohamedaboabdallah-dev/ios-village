@@ -54,6 +54,7 @@ const router = createBrowserRouter([
     HydrateFallback: () => <div className="min-h-svh bg-limewash" />,
     children: [
       { path: "/", element: <Home /> },
+      { path: "/v2", lazy: page(() => import("@/pages/HomeV2")) },
       { path: "/rooms", lazy: page(() => import("@/pages/Rooms")) },
       { path: "/rooms/:slug", lazy: page(() => import("@/pages/Room")) },
       { path: "/gallery", lazy: page(() => import("@/pages/Gallery")) },
