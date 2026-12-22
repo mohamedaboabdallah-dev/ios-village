@@ -79,7 +79,7 @@ export function Header() {
 
 const homes = [
   { label: "Home v1", href: "/", note: "The scroll story", thumb: "/media/v2/bougainvillea-lane-window.jpg" },
-  { label: "Home v2", href: "/v2", note: "Open the shutters", thumb: "/media/v2/avenue-suite-window.jpg" },
+  { label: "Home v2", href: "/v2", note: "A day under the eye", thumb: "/media/v2/avenue-suite-window.jpg" },
 ];
 
 /** "Home" in the main nav: hover (or click) to choose between the two home pages. */
@@ -148,16 +148,8 @@ function HomePicker({ pathname }: { pathname: string }) {
                     <span className="arch relative block aspect-[10/13] w-24 overflow-hidden bg-ink ring-4 ring-white shadow-md [perspective:300px]">
                       <img src={h.thumb} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                       {h.href === "/v2" && (
-                        <span className="absolute inset-0 flex [transform-style:preserve-3d]" aria-hidden>
-                          {(["left", "right"] as const).map((side) => (
-                            <span
-                              key={side}
-                              className={`h-full w-1/2 bg-dome transition-transform duration-700 ease-[cubic-bezier(0.2,0.9,0.25,1.1)] ${
-                                side === "left" ? "origin-left rounded-tl-[100%_38%] [transform:rotateY(-30deg)] group-hover:[transform:rotateY(-115deg)]" : "origin-right rounded-tr-[100%_38%] [transform:rotateY(30deg)] group-hover:[transform:rotateY(115deg)]"
-                              }`}
-                              style={{ backgroundImage: "repeating-linear-gradient(180deg, rgba(255,255,255,0.25) 0 1px, transparent 1px 4px, rgba(16,22,69,0.35) 4px 5px)" }}
-                            />
-                          ))}
+                        <span className="absolute inset-0 grid place-items-center bg-ink/25" aria-hidden>
+                          <EyeMark className="size-11 drop-shadow-lg transition-transform duration-500 group-hover:scale-125" />
                         </span>
                       )}
                     </span>

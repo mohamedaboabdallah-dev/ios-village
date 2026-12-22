@@ -1,60 +1,39 @@
-import Link from "@/components/ui/Link";
-import { ShutterHero } from "@/components/v2/ShutterHero";
-import { LouvreReveal } from "@/components/v2/LouvreReveal";
+import { EyeDive } from "@/components/v2/EyeDive";
+import { Morning } from "@/components/v2/Morning";
+import { LaneWalk } from "@/components/v2/LaneWalk";
+import { PoolRipple } from "@/components/v2/PoolRipple";
+import { ShopRail } from "@/components/v2/ShopRail";
+import { BlueHour } from "@/components/v2/BlueHour";
+import { DinnerLights } from "@/components/v2/DinnerLights";
 import { LanternNight } from "@/components/v2/LanternNight";
-import { TiltRooms } from "@/components/v2/TiltRooms";
-import { ArchMarquee } from "@/components/v2/ArchMarquee";
-import { BlueDoor } from "@/components/v2/BlueDoor";
+import { Goodnight } from "@/components/v2/Goodnight";
+import { DayClock } from "@/components/v2/Chapter";
+import { FlyProvider } from "@/components/v2/fly";
 import { FindUs, KindWords } from "@/components/HomeSections";
-import { homeV2 } from "@/content/homeV2";
 import { site } from "@/content/site";
 import { usePageMeta } from "@/lib/meta";
 
-/** Home v2, "Open the shutters": the same village told with windows, louvres and lanterns. */
+/**
+ * Home v2, "A day under the eye": one day at IOS from 07:30 to 02:00, as the blue eye that
+ * watches over every house sees it. Content lives in src/content/homeV2.ts.
+ */
 export default function HomeV2() {
-  usePageMeta(undefined, `${site.name}: a hand-built Greek village on Egypt's North Coast. Open the shutters and look around.`);
+  usePageMeta(undefined, `${site.name}: spend a day in a hand-built Greek village on Egypt's North Coast, from a slow morning to the bar that never closes.`);
 
   return (
-    <>
-      <ShutterHero />
-
-      <section className="mx-auto max-w-3xl px-6 py-24 text-center sm:py-32">
-        <h2 className="t-h2 text-navy">Built as a village, run like a home</h2>
-        <p className="mx-auto mt-6 max-w-xl text-lg text-ink/80">
-          In {site.founded} the founders built a whole Greek-style village by hand at Kilo 129: whitewashed lanes, blue doors and little
-          squares. Today it is a small hotel with the feel of a private house.
-        </p>
-      </section>
-
-      <LouvreReveal />
-
-      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="t-h2 text-navy">Pick a room to wake up in</h2>
-          <Link href="/rooms" className="btn btn-ghost">
-            Compare all rooms
-          </Link>
-        </div>
-        <div className="mt-12">
-          <TiltRooms />
-        </div>
-      </section>
-
+    <FlyProvider>
+      <EyeDive />
+      <Morning />
+      <LaneWalk />
+      <PoolRipple />
+      <ShopRail />
+      <BlueHour />
+      <DinnerLights />
       <LanternNight />
-
-      <section className="py-24 sm:py-32">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="t-h2 text-navy">Shops and tables along the lanes</h2>
-          <p className="mt-4 max-w-xl text-lg text-stone">Boutiques, bars and restaurants, from Greek mezze to Korean barbecue, all a short walk from your door.</p>
-        </div>
-        <div className="mt-12">
-          <ArchMarquee rows={[homeV2.marquee.shops, homeV2.marquee.tables]} />
-        </div>
-      </section>
-
-      <BlueDoor />
+      <Goodnight />
       <KindWords />
       <FindUs />
-    </>
+      <DayClock />
+    </FlyProvider>
   );
 }
