@@ -17,7 +17,6 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 /** how far the sweep into the next scene has got, from a scene's local progress */
 const sweepOf = (local: number) => smooth(clamp01((local - HOLD) / (1 - HOLD)));
 
-const ease = [0.2, 0.8, 0.2, 1] as const;
 /** scrolling, in screen heights: the dive through the eye, then each hour of the day */
 const DIVE = 110;
 const HOUR = 115;
@@ -52,28 +51,34 @@ function Backdrop({ scene, k, pos, portrait }: { scene: Scene; k: number; pos: M
   );
 }
 
-/** The scene's words, rising in line by line. */
-function SceneText({ scene }: { scene: Scene }) {
-  const words = scene.title.split(" ");
+/**
+ * A scene's words, moving with the scroll like ordinary page content: they rise up from below
+ * while the scene sweeps in, rest while you read, then carry on upwards and fade as the next
+ * hour arrives. `t` is the whole film's position: -1 to 0 is the dive, then 0, 1, 2... the hours.
+ */
+function SceneText({ scene, k, t }: { scene: Scene; k: number; t: MotionValue<number> }) {
+  const enter = 1 - HOLD; // the length of the sweep that brings this scene in
+  const y = useTransform(t, (v) => {
+    const l = v - k;
+    if (l < 0) return `${(-l / enter) * 22}svh`;
+    if (l <= HOLD) return `${-(l / HOLD) * 4}svh`;
+    return `${-4 - ((l - HOLD) / (1 - HOLD)) * 34}svh`;
+  });
+  const opacity = useTransform(t, (v) => {
+    const l = v - k;
+    if (k === N - 1 && l > 0) return 1;
+    // the old words are gone by 40% of the sweep; the new ones fade in over its second half
+    if (l < 0) return clamp01(1 + l / (enter * 0.5));
+    return clamp01(1 - (l - HOLD) / ((1 - HOLD) * 0.4));
+  });
+  const dark = !scene.light;
   return (
-    <motion.div className="absolute inset-x-6 bottom-[calc(6rem+2.5rem)] z-20 max-w-xl sm:bottom-[calc(9rem+5rem)] sm:left-10" exit={{ opacity: 0, y: -24, transition: { duration: 0.28 } }}>
-      <h2 className={`t-h1 ${scene.light ? "text-navy" : "text-white"}`}>
-        {words.map((w, i) => (
-          <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-            <motion.span className="inline-block" initial={{ y: "110%" }} animate={{ y: "0%" }} transition={{ duration: 0.7, delay: 0.05 + i * 0.05, ease }}>
-              {w}&nbsp;
-            </motion.span>
-          </span>
-        ))}
-      </h2>
-      <motion.p
-        className={`mt-4 max-w-md text-base sm:text-lg ${scene.light ? "text-ink/75" : "text-white/80"}`}
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.3, ease }}
-      >
-        {scene.body}
-      </motion.p>
+    <motion.div
+      className="pointer-events-none absolute inset-x-6 bottom-[calc(6rem+2.5rem)] z-20 max-w-2xl will-change-transform sm:bottom-[calc(9rem+4rem)] sm:left-10"
+      style={{ y, opacity, textShadow: dark ? "0 2px 18px rgba(16,22,69,0.55), 0 1px 3px rgba(16,22,69,0.4)" : undefined }}
+    >
+      <h2 className={`t-h1 ${dark ? "text-white" : "text-navy"}`}>{scene.title}</h2>
+      <p className={`mt-4 max-w-lg text-lg leading-relaxed sm:text-xl ${dark ? "text-white/95" : "text-ink/85"}`}>{scene.body}</p>
     </motion.div>
   );
 }
@@ -152,6 +157,8 @@ export function DayStage() {
   const dive = useTransform(p, (v) => clamp01(v / DIVE_SHARE));
   // the last scene gets a hold too, so the page ends on it rather than mid-sweep
   const pos = useTransform(p, (v) => Math.min(clamp01((v - DIVE_SHARE) / (1 - DIVE_SHARE)) * (N - 1 + HOLD), N - 1));
+  // the whole film on one line: -1 to 0 is the dive, then 0, 1, 2... the hours
+  const t = useTransform([dive, pos] as MotionValue<number>[], ([d, q]: number[]) => (d < 1 ? d - 1 : q));
   const [arrived, setArrived] = useState(false);
   useMotionValueEvent(dive, "change", (v) => setArrived(v >= 0.999));
 
@@ -185,7 +192,7 @@ export function DayStage() {
           {arrived && !scene.light && (
             <motion.div
               key="scrim"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(16,22,69,0.8)_0%,rgba(16,22,69,0.35)_38%,rgba(16,22,69,0)_62%)]"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(16,22,69,0.88)_0%,rgba(16,22,69,0.55)_35%,rgba(16,22,69,0.15)_60%,rgba(16,22,69,0)_75%),linear-gradient(to_right,rgba(16,22,69,0.45)_0%,rgba(16,22,69,0)_55%)]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -195,13 +202,15 @@ export function DayStage() {
           )}
         </AnimatePresence>
 
-        <AnimatePresence mode="wait">{arrived && <SceneText key={scene.id} scene={scene} />}</AnimatePresence>
+        {scenes.map((sc, k) => (
+          <SceneText key={sc.id} scene={sc} k={k} t={t} />
+        ))}
         <AnimatePresence>{arrived && <SceneShots key={scene.id} scene={scene} />}</AnimatePresence>
 
         <AnimatePresence>
           {arrived && (
             <motion.div key="clock" className="pointer-events-none absolute inset-0 z-30" style={{ transformOrigin: "0% 100%" }} initial={{ opacity: 0, scale: 0.6, x: -30 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ type: "spring", stiffness: 140, damping: 18 }}>
-              <StageClock minutes={minutes} day={day} light={!!scene.light} />
+              <StageClock minutes={minutes} day={day} />
             </motion.div>
           )}
         </AnimatePresence>

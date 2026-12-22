@@ -1,25 +1,16 @@
-import { useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import { motion, useTransform, type MotionValue } from "motion/react";
 
 const ticks = Array.from({ length: 12 }, (_, i) => i);
-const fmt = (m: number) => {
-  const r = Math.round(m / 5) * 5;
-  const hh = Math.floor(r / 60) % 24;
-  const mm = r % 60;
-  return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
-};
 
 /**
  * The day's clock. `minutes` runs forward as you scroll: the hands sweep (the minute hand spins
- * whole turns between hours), the digits roll over, and a ring around the face fills with the day.
+ * whole turns between hours) and a ring around the face fills with the day.
  * The pin in the middle is the eye.
  */
-export function StageClock({ minutes, day, light }: { minutes: MotionValue<number>; day: MotionValue<number>; light: boolean }) {
+export function StageClock({ minutes, day }: { minutes: MotionValue<number>; day: MotionValue<number> }) {
   const hour = useTransform(minutes, (m) => m * 0.5);
   const minute = useTransform(minutes, (m) => m * 6);
   const ring = useTransform(day, (d) => 1 - d);
-  const [text, setText] = useState(() => fmt(minutes.get()));
-  useMotionValueEvent(minutes, "change", (m) => setText(fmt(m)));
 
   return (
     <div className="pointer-events-none absolute bottom-4 left-4 z-30 flex items-center gap-4 sm:bottom-10 sm:left-10" aria-hidden>
@@ -72,24 +63,6 @@ export function StageClock({ minutes, day, light }: { minutes: MotionValue<numbe
         </svg>
       </div>
 
-      <p className={`flex font-display text-3xl leading-none transition-colors duration-700 sm:text-5xl ${light ? "text-navy" : "text-white"}`}>
-        {text.split("").map((c, i) => (
-          <span key={i} className="relative inline-block h-[1.05em] overflow-hidden" style={{ width: c === ":" ? "0.32em" : "0.7em" }}>
-            <AnimatePresence initial={false}>
-              <motion.span
-                key={c}
-                className="absolute inset-x-0 top-0 text-center"
-                initial={{ y: "100%" }}
-                animate={{ y: "0%" }}
-                exit={{ y: "-100%" }}
-                transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-              >
-                {c}
-              </motion.span>
-            </AnimatePresence>
-          </span>
-        ))}
-      </p>
     </div>
   );
 }
