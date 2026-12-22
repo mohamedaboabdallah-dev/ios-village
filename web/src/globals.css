@@ -282,10 +282,10 @@ p {
 }
 @keyframes dapple {
   0% {
-    background-position: 0 0, 0 0;
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    background-position: 240px 160px, -180px 220px;
+    transform: translate3d(-240px, -320px, 0);
   }
 }
 @keyframes twinkle {

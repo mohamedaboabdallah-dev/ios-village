@@ -49,7 +49,7 @@ export function LaneWalk() {
   return (
     <section ref={ref} data-chapter="lanes" aria-label={chapter("lanes").title} className="relative bg-limewash" style={{ height: `calc(100svh + ${span}px)` }}>
       <div className="sticky top-0 h-svh overflow-hidden">
-        <motion.div ref={track} className="relative flex h-full w-max items-stretch gap-[6vw] py-[12svh] pl-6 pr-[12vw] sm:pl-12" style={{ x }}>
+        <motion.div ref={track} className="relative flex h-full w-max items-stretch will-change-transform gap-[6vw] py-[12svh] pl-6 pr-[12vw] sm:pl-12" style={{ x }}>
           <div className="flex w-[min(86vw,460px)] shrink-0 flex-col justify-center">
             <ChapterTitle chapter={chapter("lanes")} body={body} />
           </div>

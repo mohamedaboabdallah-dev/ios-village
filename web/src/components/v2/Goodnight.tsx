@@ -36,8 +36,9 @@ export function Goodnight() {
 
       <section ref={ref} aria-label={chapter("goodnight").title} className="relative h-[200svh]">
         <div className="sticky top-0 flex h-svh flex-col items-center justify-center px-6">
-          <motion.div className="size-[min(44vmin,300px)]" style={{ y: eyeY }}>
-            <LivingEye closing={closing} className="size-full drop-shadow-[0_0_60px_rgba(39,169,225,0.35)]" />
+          <motion.div className="relative size-[min(44vmin,300px)]" style={{ y: eyeY }}>
+            <span className="absolute -inset-16 rounded-full bg-[radial-gradient(circle,rgba(39,169,225,0.3),rgba(39,169,225,0)_65%)]" aria-hidden />
+            <LivingEye closing={closing} className="relative size-full" />
           </motion.div>
           <motion.p className="mt-10 text-center font-display text-3xl text-white sm:text-5xl" style={{ opacity: words }}>
             <span className="mb-3 block text-xl text-iris sm:text-2xl">{chapter("goodnight").time}</span>

@@ -7,9 +7,9 @@ import { photo } from "./media";
  */
 const sharp = (id: string, name: string, extended = false) => ({
   ...photo(id),
-  src: `/media/intro/${name}.jpg`,
-  wide: extended ? `/media/intro/${name}-wide.jpg` : undefined,
-  tall: extended ? `/media/intro/${name}-tall.jpg` : undefined,
+  src: `/media/intro/${name}.webp`,
+  wide: extended ? `/media/intro/${name}-wide.webp` : undefined,
+  tall: extended ? `/media/intro/${name}-tall.webp` : undefined,
 });
 
 // What the home page opens with.
@@ -31,9 +31,9 @@ export const intro = {
     },
     handmade: {
       photos: [
-        { src: "/media/intro/blue-stairs.jpg", alt: "Blue-carpeted stairs between whitewashed walls" },
-        { src: "/media/intro/wooden-balconies.jpg", alt: "Wooden balconies and bougainvillea" },
-        { src: "/media/intro/terrace-bar-stools.jpg", alt: photo("i42").alt },
+        { src: "/media/intro/blue-stairs.webp", alt: "Blue-carpeted stairs between whitewashed walls" },
+        { src: "/media/intro/wooden-balconies.webp", alt: "Wooden balconies and bougainvillea" },
+        { src: "/media/intro/terrace-bar-stools.webp", alt: photo("i42").alt },
       ],
       caption: "Stairs, balconies and terraces, all built by hand",
     },

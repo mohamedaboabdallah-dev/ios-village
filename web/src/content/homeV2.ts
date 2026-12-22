@@ -4,8 +4,8 @@ import { photo, reel } from "./media";
 // this page follows one day at IOS as the eye sees it, hour by hour, in the hotel's own photos.
 // Every word and picture on the page is set here.
 
-const wide = (name: string) => `/media/intro/${name}-wide.jpg`;
-const tall = (name: string) => `/media/intro/${name}-tall.jpg`;
+const wide = (name: string) => `/media/intro/${name}-wide.webp`;
+const tall = (name: string) => `/media/intro/${name}-tall.webp`;
 
 /** A gallery photo, with the caption shown in the story. Clicking it flies into the gallery. */
 const shot = (id: string, caption?: string) => {

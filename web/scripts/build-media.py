@@ -24,20 +24,20 @@ SKIP_VIDEOS = "--skip-videos" in sys.argv
 photos, reels = [], []
 
 for pid, (rel, cat, slug, alt, text) in M.PHOTOS.items():
-    dst_rel = f"photos/{cat}/{slug}.jpg"
+    dst_rel = f"photos/{cat}/{slug}.webp"
     dst = os.path.join(OUT, dst_rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if not os.path.exists(dst):
         im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, rel))).convert("RGB")
         im.thumbnail((1600, 1600), Image.LANCZOS)
-        im.save(dst, quality=82, optimize=True, progressive=True)
+        im.save(dst, "WEBP", quality=80, method=6)
     w, h = Image.open(dst).size
     photos.append({"id": pid, "src": f"/media/{dst_rel}", "w": w, "h": h, "category": cat, "alt": alt, "hasText": text})
 
 for vid, (fname, cat, slug, title) in M.VIDEOS.items():
     src = os.path.join(SRC, "videos", fname)
     dst_rel = f"reels/{slug}.mp4"
-    poster_rel = f"reels/{slug}.jpg"
+    poster_rel = f"reels/{slug}.webp"
     dst, poster = os.path.join(OUT, dst_rel), os.path.join(OUT, poster_rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if not SKIP_VIDEOS and not os.path.exists(dst):
@@ -45,7 +45,10 @@ for vid, (fname, cat, slug, title) in M.VIDEOS.items():
                         "-vf", "scale='min(720,iw)':-2", "-c:v", "libx264", "-preset", "medium", "-crf", "27",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", dst], check=True)
     if not os.path.exists(poster):
-        subprocess.run([FF, "-v", "error", "-y", "-ss", "0.8", "-i", src, "-frames:v", "1", "-vf", "scale='min(720,iw)':-2", "-q:v", "4", poster], check=True)
+        frame = poster.replace(".webp", ".tmp.png")
+        subprocess.run([FF, "-v", "error", "-y", "-ss", "0.8", "-i", src, "-frames:v", "1", "-vf", "scale='min(720,iw)':-2", frame], check=True)
+        Image.open(frame).convert("RGB").save(poster, "WEBP", quality=80, method=6)
+        os.remove(frame)
     pw, ph = Image.open(poster).size
     dur = float(subprocess.run([FF, "-i", dst if os.path.exists(dst) else src], capture_output=True, text=True).stderr.split("Duration: ")[1].split(",")[0].split(":")[-1])
     reels.append({"id": vid, "src": f"/media/{dst_rel}", "poster": f"/media/{poster_rel}", "w": pw, "h": ph, "category": cat, "title": title, "duration": round(dur, 1)})

@@ -63,12 +63,12 @@ export function PoolRipple() {
     >
       {/* sunlight on the water */}
       <div
-        className="v2-anim pointer-events-none absolute inset-0 opacity-40 mix-blend-soft-light"
+        className="v2-anim pointer-events-none absolute -bottom-[320px] -right-[240px] left-0 top-0 opacity-25 will-change-transform"
         style={{
           backgroundImage:
             "radial-gradient(ellipse 60px 26px at 30% 40%, #fff 0%, transparent 70%), radial-gradient(ellipse 90px 30px at 70% 60%, #fff 0%, transparent 70%)",
-          backgroundSize: "240px 160px, 180px 220px",
-          animation: "dapple 14s linear infinite",
+          backgroundSize: "240px 160px, 240px 320px",
+          animation: "dapple 22s linear infinite",
         }}
         aria-hidden
       />

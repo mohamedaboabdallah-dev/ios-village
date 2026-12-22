@@ -63,7 +63,7 @@ export function FlyPhoto({ shot, className = "", imgClassName = "", children, ra
   };
   return (
     <Link href={shot.href} onClick={click} className={`group relative block overflow-hidden ${className}`} aria-label={`${shot.caption}: open in the gallery`}>
-      <img src={shot.src} alt={shot.alt} loading="lazy" draggable={false} className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${imgClassName}`} />
+      <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" draggable={false} className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${imgClassName}`} />
       {children}
     </Link>
   );

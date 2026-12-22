@@ -22,7 +22,7 @@
       // the intro's first photo, fetched before the app boots (home page only)
       if (location.pathname === "/") {
         for (const [shape, media] of [["wide", "(min-aspect-ratio: 1/1)"], ["tall", "(max-aspect-ratio: 1/1)"]]) {
-          const l = Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: `/media/intro/arched-entrance-${shape}.jpg`, media });
+          const l = Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: `/media/intro/arched-entrance-${shape}.webp`, media });
           document.head.appendChild(l);
         }
       }

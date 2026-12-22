@@ -48,15 +48,16 @@ export function BlueHour() {
   }
 
   return (
-    <motion.section ref={ref} data-chapter="dusk" aria-label={chapter("dusk").title} className="relative h-[320svh]" style={{ backgroundColor: bg }}>
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <motion.div className="absolute left-1/2 top-0 size-24 -translate-x-1/2 sm:size-28" style={{ y: sunY, scale: sunScale }} aria-hidden>
-          <LivingEye className="size-full drop-shadow-[0_0_40px_rgba(255,214,150,0.6)]" />
+    <section ref={ref} data-chapter="dusk" aria-label={chapter("dusk").title} className="relative h-[260svh] bg-ink">
+      <motion.div className="sticky top-0 h-svh overflow-hidden" style={{ backgroundColor: bg }}>
+        <motion.div className="absolute left-1/2 top-0 size-24 -translate-x-1/2 will-change-transform sm:size-28" style={{ y: sunY, scale: sunScale }} aria-hidden>
+          <span className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(255,214,150,0.55),rgba(255,214,150,0)_70%)]" />
+          <LivingEye className="relative size-full" />
         </motion.div>
 
         <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
-          <img src={before.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
-          <motion.img src={portrait ? photo.tall : photo.wide} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover" style={{ opacity: lawn }} />
+          <img src={before.src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          <motion.img src={portrait ? photo.tall : photo.wide} alt={photo.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: lawn }} />
         </motion.div>
 
         <motion.div className="absolute inset-x-0 top-[13svh] px-6 text-center" style={{ opacity: words }}>
@@ -71,7 +72,7 @@ export function BlueHour() {
         <motion.div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent px-6 pb-20 pt-32 sm:px-12" style={{ opacity: after }}>
           <p className="max-w-lg text-xl text-white">{body}</p>
         </motion.div>
-      </div>
-    </motion.section>
+      </motion.div>
+    </section>
   );
 }

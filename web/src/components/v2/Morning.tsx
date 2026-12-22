@@ -21,11 +21,11 @@ export function Morning() {
     <section data-chapter="wake" aria-label={chapter("wake").title}>
       {/* the same photo the dive ended on, so the landing is seamless */}
       <div ref={room} className="relative h-svh overflow-hidden bg-ink">
-        <motion.img src={portrait ? morning.tall : morning.wide} alt={morning.alt} className="absolute inset-0 h-full w-full object-cover" style={{ y: lift }} />
+        <motion.img src={portrait ? morning.tall : morning.wide} alt={morning.alt} className="absolute inset-0 h-full w-full object-cover will-change-transform" style={{ y: lift }} />
         {/* a band of morning sun sweeping across the room as you scroll */}
         <motion.div
-          className="pointer-events-none absolute -inset-y-20 left-0 w-[70%] mix-blend-screen"
-          style={{ x: beam, background: "linear-gradient(105deg, rgba(255,236,200,0) 20%, rgba(255,236,200,0.5) 48%, rgba(255,246,225,0.65) 52%, rgba(255,236,200,0) 80%)" }}
+          className="pointer-events-none absolute -inset-y-20 left-0 w-[70%] will-change-transform"
+          style={{ x: beam, background: "linear-gradient(105deg, rgba(255,240,215,0) 20%, rgba(255,240,215,0.32) 48%, rgba(255,248,232,0.42) 52%, rgba(255,240,215,0) 80%)" }}
           aria-hidden
         />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent" aria-hidden />

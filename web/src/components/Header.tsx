@@ -78,8 +78,8 @@ export function Header() {
 }
 
 const homes = [
-  { label: "Home v1", href: "/", note: "The scroll story", thumb: "/media/v2/bougainvillea-lane-window.jpg" },
-  { label: "Home v2", href: "/v2", note: "A day under the eye", thumb: "/media/v2/avenue-suite-window.jpg" },
+  { label: "Home v1", href: "/", note: "The scroll story", thumb: "/media/v2/bougainvillea-lane-window.webp" },
+  { label: "Home v2", href: "/v2", note: "A day under the eye", thumb: "/media/v2/avenue-suite-window.webp" },
 ];
 
 /** "Home" in the main nav: hover (or click) to choose between the two home pages. */

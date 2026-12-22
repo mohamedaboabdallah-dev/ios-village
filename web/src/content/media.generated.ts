@@ -9,7 +9,7 @@ export type Reel = { id: string; src: string; poster: string; w: number; h: numb
 export const photos: Photo[] = [
  {
   "id": "i01",
-  "src": "/media/photos/village/bougainvillea-lane.jpg",
+  "src": "/media/photos/village/bougainvillea-lane.webp",
   "w": 960,
   "h": 960,
   "category": "village",
@@ -18,7 +18,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i02",
-  "src": "/media/photos/rooms/do-not-disturb.jpg",
+  "src": "/media/photos/rooms/do-not-disturb.webp",
   "w": 526,
   "h": 526,
   "category": "rooms",
@@ -27,7 +27,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i03",
-  "src": "/media/photos/gardens/garden-terrace.jpg",
+  "src": "/media/photos/gardens/garden-terrace.webp",
   "w": 960,
   "h": 960,
   "category": "gardens",
@@ -36,7 +36,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i04",
-  "src": "/media/photos/gardens/bougainvillea-pergola.jpg",
+  "src": "/media/photos/gardens/bougainvillea-pergola.webp",
   "w": 960,
   "h": 960,
   "category": "gardens",
@@ -45,7 +45,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i05",
-  "src": "/media/photos/village/wooden-balconies.jpg",
+  "src": "/media/photos/village/wooden-balconies.webp",
   "w": 960,
   "h": 960,
   "category": "village",
@@ -54,7 +54,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i06",
-  "src": "/media/photos/events/corporate-rates.jpg",
+  "src": "/media/photos/events/corporate-rates.webp",
   "w": 526,
   "h": 526,
   "category": "events",
@@ -63,7 +63,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i07",
-  "src": "/media/photos/shops/market-lane.jpg",
+  "src": "/media/photos/shops/market-lane.webp",
   "w": 526,
   "h": 526,
   "category": "shops",
@@ -72,7 +72,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i08",
-  "src": "/media/photos/nights/garden-at-night.jpg",
+  "src": "/media/photos/nights/garden-at-night.webp",
   "w": 1080,
   "h": 1080,
   "category": "nights",
@@ -81,7 +81,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i09",
-  "src": "/media/photos/nights/rattan-lamp.jpg",
+  "src": "/media/photos/nights/rattan-lamp.webp",
   "w": 526,
   "h": 526,
   "category": "nights",
@@ -90,7 +90,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i10",
-  "src": "/media/photos/shops/evening-shoppers.jpg",
+  "src": "/media/photos/shops/evening-shoppers.webp",
   "w": 526,
   "h": 526,
   "category": "shops",
@@ -99,7 +99,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i11",
-  "src": "/media/photos/shops/boutique-front.jpg",
+  "src": "/media/photos/shops/boutique-front.webp",
   "w": 526,
   "h": 526,
   "category": "shops",
@@ -108,7 +108,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i12",
-  "src": "/media/photos/nights/candlelight.jpg",
+  "src": "/media/photos/nights/candlelight.webp",
   "w": 526,
   "h": 526,
   "category": "nights",
@@ -117,7 +117,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i13",
-  "src": "/media/photos/nights/fountain-at-night.jpg",
+  "src": "/media/photos/nights/fountain-at-night.webp",
   "w": 526,
   "h": 526,
   "category": "nights",
@@ -126,7 +126,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i14",
-  "src": "/media/photos/gardens/blue-cafe-chairs.jpg",
+  "src": "/media/photos/gardens/blue-cafe-chairs.webp",
   "w": 526,
   "h": 526,
   "category": "gardens",
@@ -135,7 +135,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i15",
-  "src": "/media/photos/village/sky-and-terraces.jpg",
+  "src": "/media/photos/village/sky-and-terraces.webp",
   "w": 526,
   "h": 526,
   "category": "village",
@@ -144,7 +144,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i16",
-  "src": "/media/photos/pool/pool-flamingos.jpg",
+  "src": "/media/photos/pool/pool-flamingos.webp",
   "w": 526,
   "h": 526,
   "category": "pool",
@@ -153,7 +153,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i17",
-  "src": "/media/photos/gardens/shaded-dining.jpg",
+  "src": "/media/photos/gardens/shaded-dining.webp",
   "w": 526,
   "h": 526,
   "category": "gardens",
@@ -162,7 +162,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i18",
-  "src": "/media/photos/nights/le-petit-bar.jpg",
+  "src": "/media/photos/nights/le-petit-bar.webp",
   "w": 526,
   "h": 526,
   "category": "nights",
@@ -171,7 +171,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i19",
-  "src": "/media/photos/village/blue-shutter-terrace.jpg",
+  "src": "/media/photos/village/blue-shutter-terrace.webp",
   "w": 526,
   "h": 526,
   "category": "village",
@@ -180,7 +180,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i20",
-  "src": "/media/photos/lobby/welcome-neon.jpg",
+  "src": "/media/photos/lobby/welcome-neon.webp",
   "w": 526,
   "h": 526,
   "category": "lobby",
@@ -189,7 +189,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i21",
-  "src": "/media/photos/village/fountain-square.jpg",
+  "src": "/media/photos/village/fountain-square.webp",
   "w": 526,
   "h": 526,
   "category": "village",
@@ -198,7 +198,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i22",
-  "src": "/media/photos/nights/garden-from-above.jpg",
+  "src": "/media/photos/nights/garden-from-above.webp",
   "w": 526,
   "h": 526,
   "category": "nights",
@@ -207,7 +207,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i23",
-  "src": "/media/photos/nights/lane-at-night.jpg",
+  "src": "/media/photos/nights/lane-at-night.webp",
   "w": 526,
   "h": 526,
   "category": "nights",
@@ -216,7 +216,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i24",
-  "src": "/media/photos/nights/mandy-bar.jpg",
+  "src": "/media/photos/nights/mandy-bar.webp",
   "w": 526,
   "h": 526,
   "category": "nights",
@@ -225,7 +225,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i25",
-  "src": "/media/photos/dining/grill-skewers.jpg",
+  "src": "/media/photos/dining/grill-skewers.webp",
   "w": 526,
   "h": 526,
   "category": "dining",
@@ -234,7 +234,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i26",
-  "src": "/media/photos/dining/table-setting.jpg",
+  "src": "/media/photos/dining/table-setting.webp",
   "w": 526,
   "h": 525,
   "category": "dining",
@@ -243,7 +243,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i27",
-  "src": "/media/photos/nights/le-petit-bar-terrace.jpg",
+  "src": "/media/photos/nights/le-petit-bar-terrace.webp",
   "w": 526,
   "h": 526,
   "category": "nights",
@@ -252,7 +252,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i28",
-  "src": "/media/photos/village/pink-arches.jpg",
+  "src": "/media/photos/village/pink-arches.webp",
   "w": 526,
   "h": 525,
   "category": "village",
@@ -261,7 +261,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i29",
-  "src": "/media/photos/lobby/lobby-hall.jpg",
+  "src": "/media/photos/lobby/lobby-hall.webp",
   "w": 526,
   "h": 525,
   "category": "lobby",
@@ -270,7 +270,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i30",
-  "src": "/media/photos/village/blue-window.jpg",
+  "src": "/media/photos/village/blue-window.webp",
   "w": 526,
   "h": 526,
   "category": "village",
@@ -279,7 +279,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i31",
-  "src": "/media/photos/dining/lamb-chops.jpg",
+  "src": "/media/photos/dining/lamb-chops.webp",
   "w": 526,
   "h": 526,
   "category": "dining",
@@ -288,7 +288,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i32",
-  "src": "/media/photos/events/new-year.jpg",
+  "src": "/media/photos/events/new-year.webp",
   "w": 526,
   "h": 526,
   "category": "events",
@@ -297,7 +297,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i33",
-  "src": "/media/photos/village/arched-doorway.jpg",
+  "src": "/media/photos/village/arched-doorway.webp",
   "w": 526,
   "h": 526,
   "category": "village",
@@ -306,7 +306,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i34",
-  "src": "/media/photos/gardens/good-morning.jpg",
+  "src": "/media/photos/gardens/good-morning.webp",
   "w": 526,
   "h": 526,
   "category": "gardens",
@@ -315,7 +315,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i35",
-  "src": "/media/photos/rooms/bathroom.jpg",
+  "src": "/media/photos/rooms/bathroom.webp",
   "w": 1080,
   "h": 1080,
   "category": "rooms",
@@ -324,7 +324,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i36",
-  "src": "/media/photos/rooms/blue-door-room.jpg",
+  "src": "/media/photos/rooms/blue-door-room.webp",
   "w": 1080,
   "h": 1080,
   "category": "rooms",
@@ -333,7 +333,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i37",
-  "src": "/media/photos/rooms/room-with-desk.jpg",
+  "src": "/media/photos/rooms/room-with-desk.webp",
   "w": 1080,
   "h": 1080,
   "category": "rooms",
@@ -342,7 +342,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i38",
-  "src": "/media/photos/rooms/double-bed.jpg",
+  "src": "/media/photos/rooms/double-bed.webp",
   "w": 1080,
   "h": 1080,
   "category": "rooms",
@@ -351,7 +351,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i39",
-  "src": "/media/photos/village/blue-shutters.jpg",
+  "src": "/media/photos/village/blue-shutters.webp",
   "w": 1080,
   "h": 1080,
   "category": "village",
@@ -360,7 +360,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i40",
-  "src": "/media/photos/village/blue-stairs.jpg",
+  "src": "/media/photos/village/blue-stairs.webp",
   "w": 960,
   "h": 960,
   "category": "village",
@@ -369,7 +369,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i41",
-  "src": "/media/photos/lobby/blue-arch-reception.jpg",
+  "src": "/media/photos/lobby/blue-arch-reception.webp",
   "w": 960,
   "h": 960,
   "category": "lobby",
@@ -378,7 +378,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i42",
-  "src": "/media/photos/village/terrace-bar-stools.jpg",
+  "src": "/media/photos/village/terrace-bar-stools.webp",
   "w": 960,
   "h": 960,
   "category": "village",
@@ -387,7 +387,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i43",
-  "src": "/media/photos/village/white-arcades.jpg",
+  "src": "/media/photos/village/white-arcades.webp",
   "w": 960,
   "h": 960,
   "category": "village",
@@ -396,7 +396,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i44",
-  "src": "/media/photos/shops/les-4-saisons.jpg",
+  "src": "/media/photos/shops/les-4-saisons.webp",
   "w": 1080,
   "h": 1080,
   "category": "shops",
@@ -405,7 +405,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i45",
-  "src": "/media/photos/shops/summer-dresses.jpg",
+  "src": "/media/photos/shops/summer-dresses.webp",
   "w": 1080,
   "h": 1080,
   "category": "shops",
@@ -414,7 +414,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i46",
-  "src": "/media/photos/shops/hats-and-prints.jpg",
+  "src": "/media/photos/shops/hats-and-prints.webp",
   "w": 1080,
   "h": 1080,
   "category": "shops",
@@ -423,7 +423,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i47",
-  "src": "/media/photos/shops/striped-dress.jpg",
+  "src": "/media/photos/shops/striped-dress.webp",
   "w": 1080,
   "h": 1080,
   "category": "shops",
@@ -432,7 +432,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i48",
-  "src": "/media/photos/shops/jewellery.jpg",
+  "src": "/media/photos/shops/jewellery.webp",
   "w": 1080,
   "h": 1080,
   "category": "shops",
@@ -441,7 +441,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i49",
-  "src": "/media/photos/shops/silk-prints.jpg",
+  "src": "/media/photos/shops/silk-prints.webp",
   "w": 1080,
   "h": 1080,
   "category": "shops",
@@ -450,7 +450,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i50",
-  "src": "/media/photos/gardens/garden-dining.jpg",
+  "src": "/media/photos/gardens/garden-dining.webp",
   "w": 1080,
   "h": 1080,
   "category": "gardens",
@@ -459,7 +459,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i51",
-  "src": "/media/photos/gardens/garden-bar.jpg",
+  "src": "/media/photos/gardens/garden-bar.webp",
   "w": 1080,
   "h": 1080,
   "category": "gardens",
@@ -468,7 +468,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i52",
-  "src": "/media/photos/lobby/arched-entrance.jpg",
+  "src": "/media/photos/lobby/arched-entrance.webp",
   "w": 1080,
   "h": 1080,
   "category": "lobby",
@@ -477,7 +477,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i53",
-  "src": "/media/photos/gardens/lawn-terrace.jpg",
+  "src": "/media/photos/gardens/lawn-terrace.webp",
   "w": 1080,
   "h": 1080,
   "category": "gardens",
@@ -486,7 +486,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i54",
-  "src": "/media/photos/dining/bar-stools.jpg",
+  "src": "/media/photos/dining/bar-stools.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -495,7 +495,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i55",
-  "src": "/media/photos/village/blue-hour.jpg",
+  "src": "/media/photos/village/blue-hour.webp",
   "w": 1080,
   "h": 1080,
   "category": "village",
@@ -504,7 +504,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i56",
-  "src": "/media/photos/village/facade-at-dusk.jpg",
+  "src": "/media/photos/village/facade-at-dusk.webp",
   "w": 1080,
   "h": 1080,
   "category": "village",
@@ -513,7 +513,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i57",
-  "src": "/media/photos/dining/mila-mezze.jpg",
+  "src": "/media/photos/dining/mila-mezze.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -522,7 +522,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i58",
-  "src": "/media/photos/dining/white-wine.jpg",
+  "src": "/media/photos/dining/white-wine.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -531,7 +531,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i59",
-  "src": "/media/photos/dining/mila-wine.jpg",
+  "src": "/media/photos/dining/mila-wine.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -540,7 +540,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i60",
-  "src": "/media/photos/dining/greek-salad.jpg",
+  "src": "/media/photos/dining/greek-salad.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -549,7 +549,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i61",
-  "src": "/media/photos/dining/sesame-cheese.jpg",
+  "src": "/media/photos/dining/sesame-cheese.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -558,7 +558,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i62",
-  "src": "/media/photos/pool/pool-drinks.jpg",
+  "src": "/media/photos/pool/pool-drinks.webp",
   "w": 1080,
   "h": 1080,
   "category": "pool",
@@ -567,7 +567,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i63",
-  "src": "/media/photos/dining/busy-terrace.jpg",
+  "src": "/media/photos/dining/busy-terrace.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -576,7 +576,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i64",
-  "src": "/media/photos/rooms/apartments-exterior.jpg",
+  "src": "/media/photos/rooms/apartments-exterior.webp",
   "w": 1080,
   "h": 1080,
   "category": "rooms",
@@ -585,7 +585,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i65",
-  "src": "/media/photos/rooms/suite-bed.jpg",
+  "src": "/media/photos/rooms/suite-bed.webp",
   "w": 1080,
   "h": 1080,
   "category": "rooms",
@@ -594,7 +594,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i66",
-  "src": "/media/photos/village/white-gable.jpg",
+  "src": "/media/photos/village/white-gable.webp",
   "w": 1080,
   "h": 1080,
   "category": "village",
@@ -603,7 +603,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i67",
-  "src": "/media/photos/rooms/gardens-bedroom.jpg",
+  "src": "/media/photos/rooms/gardens-bedroom.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -612,7 +612,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i68",
-  "src": "/media/photos/village/gardens-building.jpg",
+  "src": "/media/photos/village/gardens-building.webp",
   "w": 1600,
   "h": 1600,
   "category": "village",
@@ -621,7 +621,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i69",
-  "src": "/media/photos/rooms/apartment-living.jpg",
+  "src": "/media/photos/rooms/apartment-living.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -630,7 +630,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i70",
-  "src": "/media/photos/rooms/ios-linen.jpg",
+  "src": "/media/photos/rooms/ios-linen.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -639,7 +639,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i71",
-  "src": "/media/photos/rooms/gardens-studios.jpg",
+  "src": "/media/photos/rooms/gardens-studios.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -648,7 +648,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i72",
-  "src": "/media/photos/rooms/private-terrace.jpg",
+  "src": "/media/photos/rooms/private-terrace.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -657,7 +657,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i73",
-  "src": "/media/photos/dining/cravings.jpg",
+  "src": "/media/photos/dining/cravings.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -666,7 +666,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i74",
-  "src": "/media/photos/dining/flambe-steak.jpg",
+  "src": "/media/photos/dining/flambe-steak.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -675,7 +675,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i75",
-  "src": "/media/photos/dining/gyro-plate.jpg",
+  "src": "/media/photos/dining/gyro-plate.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -684,7 +684,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i76",
-  "src": "/media/photos/dining/korean-bibimbap.jpg",
+  "src": "/media/photos/dining/korean-bibimbap.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -693,7 +693,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i77",
-  "src": "/media/photos/dining/international-plate.jpg",
+  "src": "/media/photos/dining/international-plate.webp",
   "w": 1080,
   "h": 1080,
   "category": "dining",
@@ -702,7 +702,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i78",
-  "src": "/media/photos/rooms/avenue-lounge.jpg",
+  "src": "/media/photos/rooms/avenue-lounge.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -711,7 +711,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i79",
-  "src": "/media/photos/rooms/avenue-details.jpg",
+  "src": "/media/photos/rooms/avenue-details.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -720,7 +720,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i80",
-  "src": "/media/photos/rooms/avenue-room.jpg",
+  "src": "/media/photos/rooms/avenue-room.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -729,7 +729,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i81",
-  "src": "/media/photos/rooms/avenue-lamp.jpg",
+  "src": "/media/photos/rooms/avenue-lamp.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -738,7 +738,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i82",
-  "src": "/media/photos/rooms/avenue-building.jpg",
+  "src": "/media/photos/rooms/avenue-building.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -747,7 +747,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i83",
-  "src": "/media/photos/rooms/avenue-bed.jpg",
+  "src": "/media/photos/rooms/avenue-bed.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -756,7 +756,7 @@ export const photos: Photo[] = [
  },
  {
   "id": "i84",
-  "src": "/media/photos/rooms/avenue-suite.jpg",
+  "src": "/media/photos/rooms/avenue-suite.webp",
   "w": 1600,
   "h": 1600,
   "category": "rooms",
@@ -769,7 +769,7 @@ export const reels: Reel[] = [
  {
   "id": "v01",
   "src": "/media/reels/nbk-night.mp4",
-  "poster": "/media/reels/nbk-night.jpg",
+  "poster": "/media/reels/nbk-night.webp",
   "w": 720,
   "h": 1280,
   "category": "events",
@@ -779,7 +779,7 @@ export const reels: Reel[] = [
  {
   "id": "v02",
   "src": "/media/reels/terrace-check-in.mp4",
-  "poster": "/media/reels/terrace-check-in.jpg",
+  "poster": "/media/reels/terrace-check-in.webp",
   "w": 720,
   "h": 1280,
   "category": "rooms",
@@ -789,7 +789,7 @@ export const reels: Reel[] = [
  {
   "id": "v03",
   "src": "/media/reels/village-tour.mp4",
-  "poster": "/media/reels/village-tour.jpg",
+  "poster": "/media/reels/village-tour.webp",
   "w": 426,
   "h": 240,
   "category": "village",
@@ -799,7 +799,7 @@ export const reels: Reel[] = [
  {
   "id": "v04",
   "src": "/media/reels/mila-greek.mp4",
-  "poster": "/media/reels/mila-greek.jpg",
+  "poster": "/media/reels/mila-greek.webp",
   "w": 720,
   "h": 720,
   "category": "dining",
@@ -809,7 +809,7 @@ export const reels: Reel[] = [
  {
   "id": "v05",
   "src": "/media/reels/pool-drinks.mp4",
-  "poster": "/media/reels/pool-drinks.jpg",
+  "poster": "/media/reels/pool-drinks.webp",
   "w": 720,
   "h": 1280,
   "category": "pool",
@@ -819,7 +819,7 @@ export const reels: Reel[] = [
  {
   "id": "v06",
   "src": "/media/reels/nights-teaser.mp4",
-  "poster": "/media/reels/nights-teaser.jpg",
+  "poster": "/media/reels/nights-teaser.webp",
   "w": 720,
   "h": 1280,
   "category": "nights",
@@ -829,7 +829,7 @@ export const reels: Reel[] = [
  {
   "id": "v07",
   "src": "/media/reels/shopping.mp4",
-  "poster": "/media/reels/shopping.jpg",
+  "poster": "/media/reels/shopping.webp",
   "w": 720,
   "h": 1280,
   "category": "shops",
@@ -839,7 +839,7 @@ export const reels: Reel[] = [
  {
   "id": "v08",
   "src": "/media/reels/3al7atab-pizza.mp4",
-  "poster": "/media/reels/3al7atab-pizza.jpg",
+  "poster": "/media/reels/3al7atab-pizza.webp",
   "w": 720,
   "h": 1280,
   "category": "dining",
@@ -849,7 +849,7 @@ export const reels: Reel[] = [
  {
   "id": "v09",
   "src": "/media/reels/a-day-at-ios.mp4",
-  "poster": "/media/reels/a-day-at-ios.jpg",
+  "poster": "/media/reels/a-day-at-ios.webp",
   "w": 720,
   "h": 1280,
   "category": "village",
@@ -859,7 +859,7 @@ export const reels: Reel[] = [
  {
   "id": "v10",
   "src": "/media/reels/boutiques-at-night.mp4",
-  "poster": "/media/reels/boutiques-at-night.jpg",
+  "poster": "/media/reels/boutiques-at-night.webp",
   "w": 720,
   "h": 1280,
   "category": "shops",
@@ -869,7 +869,7 @@ export const reels: Reel[] = [
  {
   "id": "v11",
   "src": "/media/reels/your-sign.mp4",
-  "poster": "/media/reels/your-sign.jpg",
+  "poster": "/media/reels/your-sign.webp",
   "w": 720,
   "h": 1280,
   "category": "village",
@@ -879,7 +879,7 @@ export const reels: Reel[] = [
  {
   "id": "v12",
   "src": "/media/reels/live-nights.mp4",
-  "poster": "/media/reels/live-nights.jpg",
+  "poster": "/media/reels/live-nights.webp",
   "w": 720,
   "h": 1280,
   "category": "nights",
@@ -889,7 +889,7 @@ export const reels: Reel[] = [
  {
   "id": "v13",
   "src": "/media/reels/avenue-tour.mp4",
-  "poster": "/media/reels/avenue-tour.jpg",
+  "poster": "/media/reels/avenue-tour.webp",
   "w": 720,
   "h": 1280,
   "category": "rooms",
@@ -899,7 +899,7 @@ export const reels: Reel[] = [
  {
   "id": "v14",
   "src": "/media/reels/han-garam.mp4",
-  "poster": "/media/reels/han-garam.jpg",
+  "poster": "/media/reels/han-garam.webp",
   "w": 720,
   "h": 1280,
   "category": "dining",
@@ -909,7 +909,7 @@ export const reels: Reel[] = [
  {
   "id": "v15",
   "src": "/media/reels/apartment-tour.mp4",
-  "poster": "/media/reels/apartment-tour.jpg",
+  "poster": "/media/reels/apartment-tour.webp",
   "w": 720,
   "h": 1280,
   "category": "rooms",
@@ -919,7 +919,7 @@ export const reels: Reel[] = [
  {
   "id": "v16",
   "src": "/media/reels/switch-off.mp4",
-  "poster": "/media/reels/switch-off.jpg",
+  "poster": "/media/reels/switch-off.webp",
   "w": 720,
   "h": 1280,
   "category": "village",
@@ -929,7 +929,7 @@ export const reels: Reel[] = [
  {
   "id": "v17",
   "src": "/media/reels/how-to-get-here.mp4",
-  "poster": "/media/reels/how-to-get-here.jpg",
+  "poster": "/media/reels/how-to-get-here.webp",
   "w": 720,
   "h": 1280,
   "category": "find-us",
@@ -939,7 +939,7 @@ export const reels: Reel[] = [
  {
   "id": "v18",
   "src": "/media/reels/glam-salon.mp4",
-  "poster": "/media/reels/glam-salon.jpg",
+  "poster": "/media/reels/glam-salon.webp",
   "w": 720,
   "h": 1280,
   "category": "shops",

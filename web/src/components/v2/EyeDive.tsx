@@ -18,9 +18,15 @@ export function EyeDive() {
   const [diving, setDiving] = useState(false);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setAsleep(false), reduced ? 0 : 1400);
+    const t = window.setTimeout(() => setAsleep(false), reduced ? 0 : 900);
     return () => window.clearTimeout(t);
   }, [reduced]);
+
+  // fetch the morning photo now, so it is ready inside the pupil the moment you scroll
+  useEffect(() => {
+    const img = new Image();
+    img.src = portrait ? morning.tall : morning.wide;
+  }, [portrait, morning]);
 
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   useMotionValueEvent(p, "change", (v) => setDiving(v > 0.02));
@@ -35,14 +41,16 @@ export function EyeDive() {
     return () => window.removeEventListener("resize", measure);
   }, [pupil]);
 
-  const scale = useTransform(p, [0, 0.82], [1, 22], { ease: (t) => t * t * t * 0.85 + t * 0.15 });
+  // a short, quick dive: the pupil fills the screen by 70% of the way, then holds for a moment
+  const scale = useTransform(p, [0, 0.7], [1, 18], { ease: (t) => t * t * 0.75 + t * 0.25 });
+  const eyeGone = useTransform(p, [0.64, 0.7], [1, 0]);
   const clip = useTransform<number, string>([scale, pupil], ([s, r]) => `circle(${s * r + 0.5}px at 50% calc(50% + min(5.6vmin, 42px)))`);
-  const photoIn = useTransform(p, [0.01, 0.08], [0, 1]);
-  const textOut = useTransform(p, [0, 0.1], [1, 0]);
-  const textY = useTransform(p, [0, 0.1], [0, -30]);
+  const photoIn = useTransform(p, [0.01, 0.06], [0, 1]);
+  const textOut = useTransform(p, [0, 0.12], [1, 0]);
+  const textY = useTransform(p, [0, 0.12], [0, -30]);
 
   return (
-    <section ref={ref} aria-label="A day under the eye" className="relative" style={{ height: reduced ? "100svh" : "280svh" }}>
+    <section ref={ref} aria-label="A day under the eye" className="relative" style={{ height: reduced ? "100svh" : "170svh" }}>
       <div
         className="sticky top-0 h-svh overflow-hidden"
         style={{ background: "radial-gradient(80% 60% at 50% 45%, #ffffff 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #dbe9f0 0%, #f3f6f7 55%, #e9eef6 100%)" }}
@@ -66,12 +74,18 @@ export function EyeDive() {
           </div>
         </motion.div>
 
+        {/* a soft shadow under the eye, drawn once rather than filtered on every frame of the dive */}
+        <motion.div
+          className="absolute left-1/2 top-1/2 size-[min(56vmin,420px)] -translate-x-1/2 translate-y-[2%] rounded-full bg-navy/25 blur-2xl"
+          style={{ opacity: textOut }}
+          aria-hidden
+        />
         <motion.div
           ref={eye}
-          className="absolute left-1/2 top-1/2 size-[min(56vmin,420px)] -translate-x-1/2 -translate-y-[40%]"
-          style={{ scale: reduced ? 1 : scale }}
+          className="absolute left-1/2 top-1/2 size-[min(56vmin,420px)] -translate-x-1/2 -translate-y-[40%] will-change-transform"
+          style={{ scale: reduced ? 1 : scale, opacity: reduced ? 1 : eyeGone }}
         >
-          <LivingEye asleep={asleep} still={diving} className="size-full drop-shadow-[0_30px_50px_rgba(16,22,69,0.3)]" />
+          <LivingEye asleep={asleep} still={diving} className="size-full" />
         </motion.div>
 
         {/* the morning, seen through the pupil */}

@@ -37,6 +37,16 @@ export function LivingEye({
   const glintX = useTransform(x, (v) => 56 + v * 1.15);
   const glintY = useTransform(y, (v) => 43 + v * 1.15);
 
+  // do nothing at all while off screen: there can be several eyes on a page
+  const visible = useRef(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const lid = useMotionValue(asleep ? 0.06 : 1);
   const awake = useRef(!asleep);
   const fixed = useRef(still);
@@ -76,13 +86,13 @@ export function LivingEye({
       ty.set((dy / d) * reach);
     };
     const onMove = (e: PointerEvent) => {
-      if (fixed.current) return;
+      if (fixed.current || !visible.current) return;
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       last = performance.now();
       look(e.clientX, e.clientY);
     };
     const wander = window.setInterval(() => {
-      if (fixed.current || performance.now() - last < 2600) return;
+      if (fixed.current || !visible.current || performance.now() - last < 2600) return;
       const a = Math.random() * Math.PI * 2;
       const reach = Math.random() < 0.3 ? 0 : 4 + Math.random() * 5;
       tx.set(Math.cos(a) * reach);
@@ -100,7 +110,7 @@ export function LivingEye({
     if (reduced) return;
     let t = 0;
     const blink = () => {
-      if (!awake.current || fixed.current) {
+      if (!awake.current || fixed.current || !visible.current) {
         t = window.setTimeout(blink, 1000);
         return;
       }

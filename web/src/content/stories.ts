@@ -119,7 +119,7 @@ export const stories: StoryGroup[] = [
   {
     id: "find-us",
     title: "Find us",
-    cover: "/images/brand/ios-logo.png",
+    cover: "/images/brand/ios-logo.webp",
     items: [
       vid("v17", "Exit 3 at Bridge 120, then follow the signs."),
       {

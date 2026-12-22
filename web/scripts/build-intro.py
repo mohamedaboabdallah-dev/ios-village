@@ -64,7 +64,7 @@ def enhance(im: Image.Image, size: int) -> Image.Image:
 
 
 # Widescreen versions of the full-screen shots, extended with Gemini (see ios-image/to-gemini/PROMPTS.md).
-# ios-image/extended/<n>-<name>-{wide,tall}.{png,jpg} -> public/media/intro/<name>-{wide,tall}.jpg:
+# ios-image/extended/<n>-<name>-{wide,tall}.{png,jpg} -> public/media/intro/<name>-{wide,tall}.webp:
 # wide (16:9) is shown on computers, tall (9:16) on phones.
 EXTENDED = RAW / "extended"
 LONG_EDGE = 2048
@@ -73,8 +73,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 for f in sorted([*EXTENDED.glob("*-wide.*"), *EXTENDED.glob("*-tall.*")]) if EXTENDED.exists() else []:
     name = f.stem.split("-", 1)[1]  # drop the "1-" ordering prefix
     im = enhance(Image.open(f).convert("RGB"), LONG_EDGE)
-    out = OUT / f"{name}.jpg"
-    im.save(out, quality=90, subsampling=0, optimize=True, progressive=True)
+    out = OUT / f"{name}.webp"
+    im.save(out, "WEBP", quality=84, method=6)
+    if name == "arched-entrance-wide":  # the share image (og:image) stays a JPEG for link previews
+        im.save(OUT / f"{name}.jpg", quality=88, optimize=True, progressive=True)
     print(f"{name:26s} {im.size[0]}x{im.size[1]}  {out.stat().st_size // 1024} KB")
 
 for name, (pid, size, crop) in SHOTS.items():
@@ -85,17 +87,17 @@ for name, (pid, size, crop) in SHOTS.items():
         l, t, r, b = crop
         im = im.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
     im = enhance(im, size)
-    im.save(OUT / f"{name}.jpg", quality=90, subsampling=0, optimize=True, progressive=True)
-    print(f"{name:20s} {pid}  {im.size[0]}x{im.size[1]}  {(OUT / f'{name}.jpg').stat().st_size // 1024} KB")
+    im.save(OUT / f"{name}.webp", "WEBP", quality=84, method=6)
+    print(f"{name:20s} {pid}  {im.size[0]}x{im.size[1]}  {(OUT / f'{name}.webp').stat().st_size // 1024} KB")
 
-# Home v2: lighter copies of the 9:16 shots for the shuttered windows in its hero
-# (720px wide, about twice the window's size on screen) -> public/media/v2/<name>-window.jpg
+# small copies of the 9:16 shots, used as thumbnails in the header's home picker
+# (720px wide) -> public/media/v2/<name>-window.webp
 WINDOWS = ROOT / "public" / "media" / "v2"
 WINDOWS.mkdir(parents=True, exist_ok=True)
-for f in sorted(OUT.glob("*-tall.jpg")):
+for f in sorted(OUT.glob("*-tall.webp")):
     im = Image.open(f).convert("RGB")
     im = im.resize((720, round(720 * im.height / im.width)), Image.Resampling.LANCZOS)
     im = im.filter(ImageFilter.UnsharpMask(radius=0.8, percent=50, threshold=2))
     out = WINDOWS / f.name.replace("-tall", "-window")
-    im.save(out, quality=84, subsampling=0, optimize=True, progressive=True)
+    im.save(out, "WEBP", quality=80, method=6)
     print(f"{out.name:26s} {im.size[0]}x{im.size[1]}  {out.stat().st_size // 1024} KB")
